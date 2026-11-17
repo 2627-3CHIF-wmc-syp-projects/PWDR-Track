@@ -1,92 +1,139 @@
-# Project Proposal - Template
+## PWDR-Track
 
-Insert your project proposal in the top level `README.md` of your repository and test it with the [**Novedu Writing Activity**](https://app.novedu.at/848j7fzkbk).
-
-## Project Title
-
-> :bulb: **Notes:**
->
-> - The result in one line, not the technology.
+_A social ski tracker_
 
 ## 1. Initial Situation
 
 ### 1.1. Current Situation
 
-> :bulb: **Notes:**
->
-> - First clarify the project environment: is it about the beekeeping club or the school cafeteria of HTL Leonding?
-> - Describe the current situation: which activities or processes are involved?
-> - **No solution, no technology!** Test: would someone who doesn't know your project recognise the problem?
+Recreational skiers often spend their ski days in groups. They want to record their activities, compare their experiences and remember the routes they have taken.
+
+Information about a ski day is often spread across different places: activity recordings, photos, group chats and resort websites. Sharing a complete overview with friends requires several separate steps. Information about friends’ runs and personal progress throughout the season is also difficult to bring together.
+
+The project focuses on recreational skiers and small groups of friends.
 
 ### 1.2. Potential for Improvement
 
-> :bulb: **Notes:**
->
-> - Describe the problems and the potential for improvement in the current situation.
-> - It should become clear that action is urgently needed!
-> - State what the problems cost (time, money, errors, frustration), with numbers where possible.
+Scattered information makes it difficult to review a ski day and compare activities with friends. Users have to switch between different services and manually combine recordings, statistics and photos.
+
+The main opportunities for improvement are:
+- **Less effort**: Users can record, review and share a ski day in one place.
+- **Better overview**: Daily and seasonal statistics make personal progress easier to understand.
+- **Easier coordination**: Friends can share selected activities with a clearly defined audience.
+- **More reliable recording**: Temporary loss of mobile reception should not interrupt an activity recording.
+The actual time spent on these tasks has not yet been measured. Before implementation, at least five potential users will be interviewed to check these problems and establish a baseline for the usability evaluation.
 
 ### 1.3. Stakeholders
 
-> :bulb: **Notes:**
->
-> - Who is affected by the project, can influence it, or believes they are affected?
-> - Mark each stakeholder as **internal** or **external** and state their **interest**.
-> - Don't forget who has to operate or accept the system.
-
-| Stakeholder | internal / external | Interest |
-| --- | --- | --- |
-| | | |
+| Stakeholder | Internal / external | Interest |
+|---|---|---|
+| Project team | Internal | Deliver a manageable, working system within the available time. |
+| Team member responsible for operation | Internal | Set up, maintain and troubleshoot the system with reasonable effort. |
+| Recreational skiers | External | Record ski days and review understandable statistics. |
+| Friends and ski groups | External | Share activities and compare experiences within their group. |
+| Test users | External | Try the system easily and provide feedback. |
+| Supervising teacher | External | Evaluate the proposal, development process and final result. |
+| Map and weather data providers | External | Ensure their services are used according to their conditions. |
 
 ## 2. Objectives
 
 ### 2.1. Goals
 
-> :bulb: **Notes:**
->
-> - Outline your concept for a new system that can solve the problems described above.
-> - Use a **mind map** to work out the core features of your system.
-> - Write at least three **verifiable** goals: observable action, measurable condition, context.
-> - Mark each goal as an **outcome goal** or a **process goal**.
-> - Check each goal with the four questions: What for? For whom? End result? Success criteria?
-> - If two goals compete, state which one wins.
+PWDR-Track will let users record ski activities, review daily and seasonal statistics, and share selected experiences with friends. Small groups, called clans, will support comparisons based on vertical meters, skied kilometers and completed activities.
+
+The first version focuses on activity recording and social sharing. Recording reliability and location privacy take priority over additional features.
 
 | Goal | Type | For whom | How you can tell (success criterion) |
-| --- | --- | --- | --- |
-| | outcome goal / process goal | | |
+|---|---|---|---|
+| Activity recordings so users can review their whole ski day. | Outcome goal | Skiers | Location data for the tracking is recorded without any loss of data. |
+| Provide an understandable activity overview so users can review their performance. | Outcome goal | Skiers | Every saved test activity displays its route, duration, distance and vertical metres. Calculations differ by no more than 5% from expected values for predefined reference recordings. |
+| Let users control who can view their activities. | Outcome goal | Skiers and friends | New activities are private by default. All defined access tests pass for private, friends-only and public activities, including attempts by unauthorised users. |
+| Support comparisons within small groups. | Outcome goal | Ski groups | A user can create a clan, invite members and view a weekly vertical metre ranking. Tests confirm correct totals and a maximum of 10 members. |
+| Make the main workflow easy to complete. | Outcome goal | New users | At least four of five test users can start, stop, review and share an activity within three minutes of active interaction, without assistance. Recording time is excluded. |
+| Validate the main user needs before committing to the final feature scope. | Process goal | Project team | At least five user interviews are documented, and the agreed requirements are reviewed with the supervising teacher before implementation begins. |
+
 
 ### 2.2. Non-Goals
 
-> :bulb: **Notes:**
->
-> - What does the project explicitly **not** do? At least three points.
-> - No "for now": a non-goal is not a hidden plan.
+- The system does not provide avalanche assessments, recommend safe freeride routes or replace professional mountain advice.
+- The system does not provide emergency monitoring, rescue coordination or guaranteed live location sharing.
+- The project does not include commercial giveaways, physical prizes or payment processing.
+- The system does not provide automatic lift detection or automatic activity start and stop.
+- The project does not include resort event calendars or restaurant occupancy predictions.
+- Rankings do not reward top speed.
 
 ## 3. Opportunities and Risks
+The project supports the product direction of combining personal ski records with sharing among small groups. Reliable recordings and useful summaries could encourage users to return throughout the season. Privacy controls could make users more comfortable sharing their activities.
 
-> :bulb: **Notes:**
->
-> - What benefit does your proposed system bring to the company's strategic direction?
-> - Which concrete project risks have to be expected?
-> - Which **assumptions** have you made that are not yet clarified? State the source for each.
+| Opportunity | Expected benefit |
+|---|---|
+| Daily and seasonal summaries | Users can follow their progress throughout the season. |
+| Small-group comparisons | Friends have a reason to participate regularly. |
+| Shareable activity images | Users can share their experiences outside the system. |
+| Clear audience controls | Users can decide who sees their location history. |
+
+| Risk | Possible consequence | Response |
+|---|---|---|
+| The feature scope is too large. | Core functions remain incomplete. | Complete recording, summaries and privacy controls before clan features and image export. |
+| Background recording behaves differently across devices. | Parts of an activity may be missing. | Test recording on the selected target devices early. |
+| Location measurements are inaccurate. | Distance and vertical metre statistics may be misleading. | Filter implausible measurements and evaluate calculations using reference recordings. |
+| Suitable winter testing is unavailable. | Realistic validation may be delayed. | Validate recording outdoors and use reference recordings; document the limits of testing without skiing. |
+
+| Assumption | Source | How it will be checked |
+|---|---|---|
+| Skiers want recording and social features in one product. | Supplied project mind map | Interviews with at least five potential users |
+| Clans with up to 10 members fit the intended groups. | Supplied project mind map | User interviews and prototype feedback |
+| Suitable phones are available for outdoor testing. | Planning assumption | Device inventory before implementation |
+| The project can use existing development equipment. | Planning assumption | Confirmation by the project team |
 
 ## 4. Planning
 
-> :bulb: **Notes:**
->
-> - Clarify the staffing and financial constraints.
-> - Define rough milestones for the project: **dated, verifiable results**, not activities ("working on the frontend" is not a milestone).
-> - Each work package has **exactly one** person responsible.
-> - Estimate the effort in hours as a **range** (e.g. 20 - 30 h), not as a single number.
-
 | Milestone (verifiable result) | Date | Responsible | Effort (h) |
-| --- | --- | --- | --- |
-| | | | |
+|---|---|---|---|
+| An outdoor recording can be saved and reopened after a test without mobile data. | 18 December 2026 | Recording owner — name to be assigned | 30–45 |
+| Daily and seasonal summaries pass the reference-data checks. | 15 January 2027 | Statistics owner — name to be assigned | 18–28 |
+| Sharing permissions and clan rankings pass their acceptance tests. | 29 January 2027 | Social features owner — name to be assigned | 28–42 |
+| Activity image export works, and five usability tests are documented. | 5 February 2027 | Evaluation owner — name to be assigned | 15–22 |
+| The final version, setup instructions, test report and demonstration are complete. | 12 February 2027 | Release owner — name to be assigned | 18–25 |
+
+## 4. Planning
 
 ## 5. Technology
 
-> :bulb: **Notes:**
->
-> - Language, framework, data storage, target platform, each with one sentence on **why**.
-> - Technology belongs only here, not in the initial situation or the objectives.
-> - "We want to learn Spring Boot" is not a justification but a personal motivation, and doesn't belong in the proposal.
+### 5.1. Architecture
+
+The system consists of an Angular frontend, a React Native mobile shell and a backend API connected to a SQLite database.
+
+On mobile, the Angular frontend runs inside a WebView hosted by React Native. A defined message bridge lets Angular request native actions, such as starting or stopping location recording, and receive recording status and results.
+
+React Native uses Expo Location for device location access. Recording continues independently of the Angular screen, and recorded points are stored locally until they can be uploaded.
+
+In a browser, the Angular frontend runs directly and communicates with the backend API. The browser version supports resort exploration, bucket lists and activity viewing and sharing. Reliable background recording is a mobile feature.
+
+### 5.2. Technology Choices
+
+| Area | Choice | Reason |
+|---|---|---|
+| Language | TypeScript | It provides a shared language and reusable data types across Angular, React Native and the backend. |
+| Frontend | Angular | It fulfils the project requirement and provides one interface for browser use and the mobile WebView. |
+| Mobile shell | React Native with Expo | It hosts the Angular interface and provides access to native device features needed for recording. |
+| Native location access | Expo Location and TaskManager | They support location updates and background recording on supported mobile devices with the required permissions. |
+| Mobile frontend container | React Native WebView | It displays the Angular application inside the mobile app and supports message-based communication with the native shell. |
+| Backend | Node.js with Express | It exposes an API for users, friendships, activities, resorts, bucket lists and sharing permissions. |
+| Central database | SQLite | It provides persistent relational storage with a simple setup. |
+| Mobile offline storage | SQLite through Expo SQLite | It stores recorded location points on the device until an upload succeeds. |
+| Map display | OpenSkiMap | Uses OpenStreetMap and provides information about marked trails and resorts. |
+| Target platforms | Web browsers and Android | The browser supports planning and social features, while Android provides the initial platform for native recording tests. |
+
+### 5.3. Responsibilities of Each Layer
+
+| Layer | Responsibility |
+|---|---|
+| Angular frontend | Display maps, recording controls, activity summaries, bucket lists and sharing settings. |
+| React Native mobile shell | Handle location permissions, native recording, local recording storage and communication with the Angular WebView. |
+| Backend API | Authenticate users, validate requests, calculate authoritative activity summaries and enforce sharing permissions. |
+| Central SQLite database | Store users, friendships, uploaded activities, location points, resorts and bucket-list entries. |
+
+Ordinary data requests go directly from Angular to the backend API. Native recording commands pass through the mobile bridge. The mobile shell uploads locally recorded points to the same API.
+
+The backend checks access permissions for every protected request, regardless of whether it comes from the browser frontend or the mobile application.
