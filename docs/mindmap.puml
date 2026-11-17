@@ -1,0 +1,95 @@
+@startmindmap
+title PWDR Track - Social Ski Tracker [pronounced: "Powder Track"]
+
+<style>
+mindmapDiagram {
+  node {
+    Padding 8
+    Margin 3
+    LineThickness 1.5
+    RoundCorner 20
+    MaximumWidth 230
+    BackgroundColor #E8F1FB
+  }
+  rootNode {
+    BackgroundColor #DCEBFF
+    LineColor #3B6FE0
+    LineThickness 2.5
+    FontSize 24
+    FontStyle bold
+  }
+  boxless {
+    FontColor #222222
+  }
+  arrow {
+    LineThickness 1.5
+    LineColor #555555
+  }
+
+  /* branch styles: applied to the first-level node and everything below it */
+  .track * {
+    BackgroundColor #CFE3FA
+  }
+  .safety * {
+    BackgroundColor #E9D5FA
+  }
+  .social * {
+    BackgroundColor #D6F7C4
+  }
+  .resort * {
+    BackgroundColor #FFD9B8
+  }
+}
+</style>
+
++ PWDR Track
+
+--[#3B6FE0] <color:white>Track and Plan</color> <<track>>
+---[#8DB4F5] Freeride Runs
+---- <b>Find runs by difficulty:</b> custom grading for off-piste runs, cliffs, drops, terrain type, etc. + recommended for my level
+---- <b>Track:</b> GPS recording that works offline, auto start/stop detection, speed + vertical + distance stats
+---- <b>Map:</b> off-piste lines on a terrain map, runs shown as colored lines. Give run a name and description
+---- <b>Plan:</b> route planner, slope angle, avalanche danger level, save routes for later
+---- <b>Publish:</b> public / friends only / private, run pages with likes and comments
+---[#8DB4F5] Core tracking logic
+---- <b>Tracking:</b> per day, speed, vertical, time, lift rides
+---- <b>Season dashboard:</b> total km, ski days, average stats
+---[#8DB4F5] Bucket List and Resorts
+---- <b>Resort Map:</b> add resorts to bucket lists and view on map
+---- <b>Resort Map:</b> map with ski resorts, customizable pins, ratings for ski resorts, ...
+
+--[#8B4CF0] <color:white>Share & Safety</color> <<safety>>
+---[#CDA6F0] Location Sharing and Check-ins
+---- <b>I am OK check-ins:</b> pop-up on lock screen when you open your phone
+---- Low battery and no-signal warning
+---- Live location with trusted contacts
+
+++[#00B85C] <color:white>Social</color> <<social>>
++++[#7ED99F] Clans
+++++ <b>Create clan:</b> max 10 members, invite by list of clans in app
+++++ <b>Rankings:</b> vertical meters, runs, top speed
+++++ <b>Clan vs Clan:</b> weekly and season challenges
+++++ <b>Rewards:</b> giveaways, prizes, badges
++++[#7ED99F] Ski Buddies Map
+++++ Several friends' lines on one map
+++++ <b>Replay a day together:</b> compare lines run by run, photos
++++[#7ED99F] Community Notes
+++++ Tips for restaurants, huts and breaks
+++++ Notes on runs and conditions
+++++ Photos on map
+++++ Upvote helpful notes
++++[#7ED99F] Image Export
+++++ <b>Strava-style activity card:</b> overview of the whole tracking, share to Instagram, TikTok and other social media
+++++ Choose a template and colors
+++++ Share to Instagram, TikTok and other social media
+
+++[#EE8A30] <color:white>Resort Info</color> <<resort>>
++++[#FFBF8A] Events & Food
+++++ Restaurants & huts with quiet time prediction
+++++ Event calendar for ski resorts
++++[#FFBF8A] Weather & Conditions
+++++ Snow depth
+++++ Weather forecast
+++++ Piste status open / closed
+++++ Webcams and alerts
+@endmindmap
