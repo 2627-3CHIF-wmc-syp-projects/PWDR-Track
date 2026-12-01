@@ -90,11 +90,13 @@ The project supports the product direction of combining personal ski records wit
 
 | Milestone (verifiable result) | Date | Responsible | Effort (h) |
 |---|---|---|---|
-| An outdoor recording can be saved and reopened after a test without mobile data. | 18 December 2026 | Recording owner — name to be assigned | 30–45 |
-| Daily and seasonal summaries pass the reference-data checks. | 15 January 2027 | Statistics owner — name to be assigned | 18–28 |
-| Sharing permissions and clan rankings pass their acceptance tests. | 29 January 2027 | Social features owner — name to be assigned | 28–42 |
-| Activity image export works, and five usability tests are documented. | 5 February 2027 | Evaluation owner — name to be assigned | 15–22 |
-| The final version, setup instructions, test report and demonstration are complete. | 12 February 2027 | Release owner — name to be assigned | 18–25 |
+| UI mock-ups for the planned app screens, including shared design and navigation, are complete and reviewed. | To be agreed | Design owner — name to be assigned | To be estimated |
+| An outdoor recording can be saved and reopened without mobile data, daily and seasonal summaries pass the reference-data checks, and runs can be mapped, published, found by difficulty and planned as routes. | 15 January 2027 | Tracking owner — name to be assigned | 48–73 |
+| Sharing permissions and clan rankings pass their acceptance tests, and clan challenges and rewards, activity image export, the ski buddies map and community notes work. | 5 February 2027 | Social features owner — name to be assigned | 43–64 |
+| Users can view ski resorts on a map, customise pins, rate resorts and add them to a bucket list. | To be agreed | Resort map owner — name to be assigned | To be estimated |
+| An "I am OK" check-in pop-up appears when users open their phone. | To be agreed | Safety owner — name to be assigned | To be estimated |
+| Users can view snow depth, weather forecasts, piste status, webcams and alerts for ski resorts. | To be agreed | Resort information owner — name to be assigned | To be estimated |
+| The final version, setup instructions, test report, five documented usability tests and demonstration are complete. | 12 February 2027 | Release owner — name to be assigned | 18–25 |
 
 ## 5. Technology
 
