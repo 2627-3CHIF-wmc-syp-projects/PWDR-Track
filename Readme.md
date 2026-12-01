@@ -4,4 +4,4 @@ _A social ski tracker_
 
 ## Project Proposal
 
-[Read the project here](./projectproposal/Readme.md)
+[Read the project proposal here](./projectproposal/Readme.md)
