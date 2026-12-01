@@ -96,8 +96,6 @@ The project supports the product direction of combining personal ski records wit
 | Activity image export works, and five usability tests are documented. | 5 February 2027 | Evaluation owner — name to be assigned | 15–22 |
 | The final version, setup instructions, test report and demonstration are complete. | 12 February 2027 | Release owner — name to be assigned | 18–25 |
 
-## 4. Planning
-
 ## 5. Technology
 
 ### 5.1. Architecture
