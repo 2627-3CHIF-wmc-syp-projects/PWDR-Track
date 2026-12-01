@@ -10,24 +10,21 @@ PWDR-Track/
 ├── README.md                  # This file
 ├── app/
 │   ├── backend/
-│   │   └── BACKEND.md         # Backend documentation
 │   └── frontend/
-│       └── FRONTEND.md        # Frontend documentation
 └── docs/
     ├── mindmap/
-    │   ├── mindmap.png        # Project mind map (image)
-    │   └── mindmap.puml       # Mind map source (PlantUML)
+    │   ├── mindmap.png        
+    │   └── mindmap.puml       
     ├── mock/
-    │   └── MOCK.md            # Mockup notes
     ├── pitch/
     │   ├── .gitignore
-    │   ├── Readme.md          # Pitch project readme
-    │   ├── index.html         # Pitch presentation page
-    │   ├── package.json       # Pitch project dependencies
-    │   ├── slides.md          # Pitch slide content
+    │   ├── Readme.md          
+    │   ├── index.html         
+    │   ├── package.json       
+    │   ├── slides.md          
     │   └── images/
-    │       ├── project-triangle.png   # Project triangle (image)
-    │       └── project-triangle.puml  # Project triangle source (PlantUML)
+    │       ├── project-triangle.png   
+    │       └── project-triangle.puml  
     └── project-propsal/
         └── PROPOSAL.md        # Project proposal
 ```
