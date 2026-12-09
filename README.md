@@ -27,7 +27,7 @@ PWDR-Track/
     │   └── images/
     │       ├── project-triangle.png   
     │       └── project-triangle.puml  
-    └── project-propsal/
+    └── project-proposal/
         └── PROPOSAL.md        # Project proposal
 ```
 
