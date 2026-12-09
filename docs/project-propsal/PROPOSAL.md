@@ -102,38 +102,65 @@ The project supports the product direction of combining personal ski records wit
 
 ### 5.1. Architecture
 
-The system consists of an Angular frontend, a React Native mobile shell and a backend API connected to a SQLite database.
+The system consists of a React Native app built with Expo and a backend API connected to a central PostgreSQL database. The mobile app additionally uses a local SQLite database as temporary storage for recordings.
 
-On mobile, the Angular frontend runs inside a WebView hosted by React Native. A defined message bridge lets Angular request native actions, such as starting or stopping location recording, and receive recording status and results.
+The app uses Expo Location for device location access. Recording continues while the app is in the background, and recorded points are written to the local SQLite database. They are uploaded to the backend API when a connection is available and removed from the device only after the backend confirms that they were saved.
 
-React Native uses Expo Location for device location access. Recording continues independently of the Angular screen, and recorded points are stored locally until they can be uploaded.
-
-In a browser, the Angular frontend runs directly and communicates with the backend API. The browser version supports resort exploration, bucket lists and activity viewing and sharing. Reliable background recording is a mobile feature.
+In a browser, the same React Native codebase runs through Expo web support (React Native for Web) and communicates with the backend API. The browser version supports resort exploration, bucket lists and activity viewing and sharing. Reliable background recording and local SQLite storage are mobile features.
 
 ### 5.2. Technology Choices
 
 | Area | Choice | Reason |
 |---|---|---|
-| Language | TypeScript | It provides a shared language and reusable data types across Angular, React Native and the backend. |
-| Frontend | Angular | It fulfils the project requirement and provides one interface for browser use and the mobile WebView. |
-| Mobile shell | React Native with Expo | It hosts the Angular interface and provides access to native device features needed for recording. |
+| Language | TypeScript | It provides a shared language and reusable data types across the React Native app and the backend. |
+| Frontend | React Native with Expo | It provides one codebase for Android and the browser and gives direct access to the native device features needed for recording. |
 | Native location access | Expo Location and TaskManager | They support location updates and background recording on supported mobile devices with the required permissions. |
-| Mobile frontend container | React Native WebView | It displays the Angular application inside the mobile app and supports message-based communication with the native shell. |
 | Backend | Node.js with Express | It exposes an API for users, friendships, activities, resorts, bucket lists and sharing permissions. |
-| Central database | SQLite | It provides persistent relational storage with a simple setup. |
-| Mobile offline storage | SQLite through Expo SQLite | It stores recorded location points on the device until an upload succeeds. |
+| Central database | PostgreSQL | It is a scalable relational database that handles many concurrent users and growing amounts of location data. |
+| Temporary mobile storage | SQLite through Expo SQLite | It is a lightweight embedded database that stores recorded points on the device, even without mobile reception, until an upload succeeds. |
 | Map display | OpenSkiMap | Uses OpenStreetMap and provides information about marked trails and resorts. |
 | Target platforms | Web browsers and Android | The browser supports planning and social features, while Android provides the initial platform for native recording tests. |
 
-### 5.3. Responsibilities of Each Layer
+### 5.3. Database Choices
+
+The system uses two databases because the mobile device and the server have different requirements.
+
+#### SQLite: Temporary Storage in the Mobile App
+
+| Strength | Benefit for PWDR-Track |
+|---|---|
+| Embedded and serverless | The database runs inside the app, so saving recorded points does not depend on a network connection. |
+| Lightweight | It needs little storage, memory and processing power on a phone. |
+| No configuration or administration | Users do not have to install or maintain anything besides the app. |
+| Reliable transactions | Committed points remain intact if the app is closed or crashes. |
+| Single-file storage | Pending recordings are kept in one local file that is easy to manage. |
+| Supported by Expo | Expo SQLite integrates directly with the React Native app. |
+
+SQLite is not the permanent store for user data. It only buffers recordings until the backend has saved them in PostgreSQL.
+
+#### PostgreSQL: Central Backend Database
+
+| Strength | Benefit for PWDR-Track |
+|---|---|
+| Scalability | It can grow with the number of users, activities and location points through indexing, table partitioning and read replicas. |
+| High concurrency | Multi-version concurrency control lets many users upload and view activities at the same time. |
+| Data integrity | Transactions, foreign keys and constraints keep users, friendships, clans and activities consistent. |
+| Powerful queries | Aggregations and window functions support daily summaries, seasonal statistics and clan rankings. |
+| Access control | Roles and row-level security can add a second layer of protection to the permission checks in the backend API. |
+| Extensibility | The PostGIS extension adds geographic data types and queries for routes, resorts and nearby locations. JSON support allows flexible data where needed. |
+| Open source and mature | It is free to use, well documented and widely supported by hosting providers and Node.js libraries. |
+
+Unlike SQLite, PostgreSQL runs as a separate server. It therefore requires additional setup, access configuration and backups as part of operating the system.
+
+### 5.4. Responsibilities of Each Layer
 
 | Layer | Responsibility |
 |---|---|
-| Angular frontend | Display maps, recording controls, activity summaries, bucket lists and sharing settings. |
-| React Native mobile shell | Handle location permissions, native recording, local recording storage and communication with the Angular WebView. |
+| React Native app | Display maps, recording controls, activity summaries, bucket lists and sharing settings. On mobile, also handle location permissions, native recording and uploads of locally recorded points. |
+| Local SQLite database | Temporarily store recorded location points on the mobile device until their upload is confirmed. |
 | Backend API | Authenticate users, validate requests, calculate authoritative activity summaries and enforce sharing permissions. |
-| Central SQLite database | Store users, friendships, uploaded activities, location points, resorts and bucket-list entries. |
+| Central PostgreSQL database | Permanently store users, friendships, clans, uploaded activities, location points, resorts and bucket-list entries. |
 
-Ordinary data requests go directly from Angular to the backend API. Native recording commands pass through the mobile bridge. The mobile shell uploads locally recorded points to the same API.
+Data requests and uploads of locally recorded points go from the React Native app to the same backend API.
 
-The backend checks access permissions for every protected request, regardless of whether it comes from the browser frontend or the mobile application.
+The backend checks access permissions for every protected request, regardless of whether it comes from the browser version or the mobile app.
