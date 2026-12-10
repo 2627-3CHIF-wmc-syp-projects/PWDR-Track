@@ -2,7 +2,7 @@ import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import { LOCATION_TASK } from '../tasks/locationTask';
 
-const FIX_INTERVAL_MS = 100;
+const FIX_INTERVAL_MS = 500;
 
 export async function startTracking(): Promise<void> {
   if (!(await TaskManager.isAvailableAsync())) {
@@ -17,7 +17,7 @@ export async function startTracking(): Promise<void> {
   await Location.startLocationUpdatesAsync(LOCATION_TASK, {
     accuracy: Location.Accuracy.High,
     timeInterval: FIX_INTERVAL_MS,
-    distanceInterval: 1,
+    distanceInterval: 0.5,
     foregroundService: {
       notificationTitle: 'Tracking your route',
       notificationBody: 'GPS is active in the background',
