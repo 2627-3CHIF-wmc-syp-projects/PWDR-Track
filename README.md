@@ -4,6 +4,9 @@ _A social ski tracker_
 
 ## Table of Contents
 
+> [!IMPORTANT]  
+> `database/` and `mock/` are very bare drafts and still need review as planning carries on
+
 ```text
 PWDR-Track/
 ├── AGENTS.md                  # Entry point for AI agents, points to CLAUDE.md
@@ -48,3 +51,5 @@ PWDR-Track/
     └── project-proposal/
         └── PROPOSAL.md              # Project proposal
 ```
+
+
