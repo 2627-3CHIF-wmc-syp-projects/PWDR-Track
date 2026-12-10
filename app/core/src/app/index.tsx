@@ -12,7 +12,7 @@ export default function Home() {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') return;
       sub = await Location.watchPositionAsync(
-        { accuracy: Location.Accuracy.High, timeInterval: 3000, distanceInterval: 5 },
+        { accuracy: Location.Accuracy.High, timeInterval: 100, distanceInterval: 5 },
         setLoc
       );
     })();

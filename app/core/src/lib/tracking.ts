@@ -15,8 +15,8 @@ export async function startTracking() {
 
   await Location.startLocationUpdatesAsync(LOCATION_TASK, {
     accuracy: Location.Accuracy.High,
-    timeInterval: 100, // ms, Android
-    distanceInterval: 1, // meters
+    timeInterval: 100,
+    distanceInterval: 1,
     foregroundService: {
       notificationTitle: 'Tracking your route',
       notificationBody: 'GPS is active in the background',
