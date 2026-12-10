@@ -25,11 +25,25 @@ Status values: **Draft** (written, not reviewed yet), **Reviewed** (accepted by 
 
 Who may see what is summarised in [`SHARING-PERMISSIONS.md`](SHARING-PERMISSIONS.md).
 
+## Activities and location points (#86)
+
+| Table | Purpose | Status |
+|---|---|---|
+| [`activities`](entities/ACTIVITIES.md) | One recording (usually a ski day) with its status, visibility and stored day totals | Draft |
+| [`location_points`](entities/LOCATION-POINTS.md) | Raw GPS fixes, the source of truth for every calculation | Draft |
+| [`activity_segments`](entities/ACTIVITY-SEGMENTS.md) | Runs and lift rides of a day with their totals, piste or lift and map line | Draft |
+
+On the phone (SQLite), used only until the upload is confirmed:
+
+| Table | Purpose | Status |
+|---|---|---|
+| [`activities` (device)](entities/DEVICE-ACTIVITIES.md) | Recordings not yet completely on the server, with their upload progress | Draft |
+| [`location_points` (device)](entities/DEVICE-LOCATION-POINTS.md) | GPS fixes waiting for upload | Draft |
+
 ## Planned areas
 
 | Area | Issue | Status |
 |---|---|---|
-| Activities, segments and location points | #86 | Planned |
 | Season statistics | #87 | Planned |
 | Freeride runs | #88 | Planned |
 | Clans | #89 | Planned |
