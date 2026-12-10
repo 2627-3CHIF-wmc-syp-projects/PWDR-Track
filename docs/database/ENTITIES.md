@@ -2,6 +2,8 @@
 
 This is the index of all tables in the central PostgreSQL database. Each table has its own document in [`entities/`](entities/). All documents follow [`CONVENTIONS.md`](CONVENTIONS.md).
 
+> **Database design and issues outweigh mockups.** The mockups in `docs/mock/` are visual guidelines for implementation only. Where a mockup shows different data, options or behaviour than these documents or the GitHub issues, the documents and issues are right and the screen is built to match them.
+
 Status values: **Draft** (written, not reviewed yet), **Reviewed** (accepted by the team, see #94), **Planned** (no document yet).
 
 ## Users, profiles and settings (#84)
@@ -14,11 +16,19 @@ Status values: **Draft** (written, not reviewed yet), **Reviewed** (accepted by 
 | [`user_sessions`](entities/USER-SESSIONS.md) | Logged-in devices with their hashed refresh token and push token | Reviewed |
 | [`email_tokens`](entities/EMAIL-TOKENS.md) | One-time email links for verifying the email and resetting the password | Reviewed |
 
+## Friendships and sharing permissions (#85)
+
+| Table | Purpose | Status |
+|---|---|---|
+| [`friendships`](entities/FRIENDSHIPS.md) | Friend requests and accepted friendships, one row per pair | Reviewed |
+| [`user_blocks`](entities/USER-BLOCKS.md) | Users someone has blocked; hides both from each other | Reviewed |
+
+Who may see what is summarised in [`SHARING-PERMISSIONS.md`](SHARING-PERMISSIONS.md).
+
 ## Planned areas
 
 | Area | Issue | Status |
 |---|---|---|
-| Friendships, blocked users and sharing permissions | #85 | Planned |
 | Activities, segments and location points | #86 | Planned |
 | Season statistics | #87 | Planned |
 | Freeride runs | #88 | Planned |

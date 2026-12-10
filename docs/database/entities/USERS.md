@@ -55,7 +55,7 @@ Every table with owned content points at `users.id` with `on delete cascade`, so
 |---|---|---|
 | The user | All columns except `password_hash` | `display_name`, `avatar_path`, `home_resort_id`, `skill_level`. `email` and password only through dedicated endpoints that ask for the current password or a fresh login |
 | Friends, clan members, other logged-in users | `id`, `display_name`, `avatar_path`, `home_resort_id`, `skill_level` (the public profile) | Nothing |
-| Blocked users (#85) | Nothing; the user is hidden from them | Nothing |
+| Blocked users ([`user_blocks`](USER-BLOCKS.md)) | Nothing; the user is hidden from them | Nothing |
 | Not logged in | Nothing | Sign up only |
 
 `password_hash` is never sent to any client. `email` is only shown to the owner (Account row: "lena@example.com · Log out").
