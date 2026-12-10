@@ -20,7 +20,7 @@ Overview of who may see which data. Tables designed later (activities, runs, not
 
 | Data | Rule |
 |---|---|
-| Activities, runs, community notes | Own visibility level. A run can be published while the rest of its day stays private |
+| Activities, published runs, community notes, saved routes, bucket lists | Own visibility level. A run can be published while the rest of its day stays private |
 | Photos | Same visibility as the activity, run or note they belong to |
 | Likes and comments | Visible to whoever can see the content. Only allowed if the owner turned reactions on |
 | Tracks and location points | Same as their activity. Others never see the first and last 100 m if "Hide start and end" is on |
