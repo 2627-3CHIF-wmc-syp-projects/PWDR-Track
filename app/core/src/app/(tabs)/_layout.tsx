@@ -1,45 +1,30 @@
-import { Tabs } from 'expo-router';
-import { SymbolView, type SymbolViewProps } from 'expo-symbols';
-import type { ColorValue } from 'react-native';
-import { FONT_FAMILY, fontWeights, useColors } from '../../theme';
+import { Tabs } from 'expo-router/js-tabs';
+import { Dock } from '../../components/Dock';
+import type { IconName } from '../../components/Icon';
+import { useColors } from '../../theme';
 
-function tabIcon(name: SymbolViewProps['name']) {
-  return function TabIcon({ color, size }: { color: ColorValue; size: number }) {
-    return <SymbolView name={name} tintColor={color} size={size} />;
-  };
-}
+const DOCK_ICONS: Record<string, IconName> = {
+  index: 'record',
+  recordings: 'list',
+  settings: 'settings',
+};
 
-/** The dock: switches between the record screen and the list of recordings. */
+/** The dock: switches between recording, the list of recordings and settings. */
 export default function TabsLayout() {
   const c = useColors();
   return (
     <Tabs
+      tabBar={(props) => <Dock {...props} icons={DOCK_ICONS} />}
       screenOptions={{
-        headerStyle: { backgroundColor: c.background },
-        headerTintColor: c.text,
-        headerTitleStyle: { fontFamily: FONT_FAMILY, fontWeight: fontWeights.medium },
-        headerShadowVisible: false,
+        // Each root screen draws its own large title (PageHeader).
+        headerShown: false,
+        animation: 'none',
         sceneStyle: { backgroundColor: c.background },
-        tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.hairline },
-        tabBarActiveTintColor: c.text,
-        tabBarInactiveTintColor: c.outline,
-        tabBarLabelStyle: { fontFamily: FONT_FAMILY, fontWeight: fontWeights.regular, fontSize: 12 },
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Record',
-          tabBarIcon: tabIcon({ ios: 'record.circle', android: 'radio_button_checked', web: 'radio_button_checked' }),
-        }}
-      />
-      <Tabs.Screen
-        name="recordings"
-        options={{
-          title: 'Recordings',
-          tabBarIcon: tabIcon({ ios: 'list.bullet', android: 'format_list_bulleted', web: 'format_list_bulleted' }),
-        }}
-      />
+      <Tabs.Screen name="index" options={{ title: 'Record' }} />
+      <Tabs.Screen name="recordings" options={{ title: 'Recordings' }} />
+      <Tabs.Screen name="settings" options={{ title: 'Settings' }} />
     </Tabs>
   );
 }

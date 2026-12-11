@@ -2,6 +2,7 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { useCallback, useState } from 'react';
 import { Alert, FlatList, RefreshControl, ScrollView, View } from 'react-native';
 import { Button } from '../../components/Button';
+import { StatTile } from '../../components/StatTile';
 import { StatusTag } from '../../components/StatusTag';
 import { ThemedText } from '../../components/ThemedText';
 import { getActivity, getPoints } from '../../db/activities';
@@ -42,10 +43,10 @@ const TABLE_WIDTH = COLUMNS.reduce((sum, column) => sum + column.width, 0);
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <View style={{ flexDirection: 'row', gap: 12 }}>
-      <ThemedText muted style={{ fontSize: 15, width: 96 }}>
+      <ThemedText muted style={{ fontSize: 14, width: 84 }}>
         {label}
       </ThemedText>
-      <ThemedText selectable style={{ fontSize: 15, flex: 1, fontVariant: ['tabular-nums'] }}>
+      <ThemedText selectable style={{ fontSize: 14, flex: 1, fontVariant: ['tabular-nums'] }}>
         {value}
       </ThemedText>
     </View>
@@ -55,22 +56,28 @@ function Field({ label, value }: { label: string; value: string }) {
 function Summary({ activity, pointCount }: { activity: ActivityRow; pointCount: number }) {
   const tz = activity.time_zone;
   return (
-    <View style={{ gap: 6 }}>
+    <View style={{ gap: 14 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <ThemedText weight="regular" style={{ fontSize: 20, flexShrink: 1 }}>
-          {recordingName(activity)}
-        </ThemedText>
+        <ThemedText style={{ fontSize: 24, flexShrink: 1 }}>{recordingName(activity)}</ThemedText>
         <StatusTag status={activity.status} />
       </View>
-      {activity.title != null && <Field label="Started" value={formatDateTime(activity.started_at, tz)} />}
-      <Field label="Ended" value={activity.ended_at != null ? formatDateTime(activity.ended_at, tz) : '–'} />
-      <Field
-        label="Duration"
-        value={activity.ended_at != null ? formatDuration(activity.ended_at - activity.started_at) : 'In progress'}
-      />
-      <Field label="Points" value={`${formatCount(pointCount)} (last_seq ${activity.last_seq})`} />
-      <Field label="Time zone" value={tz} />
-      <Field label="ID" value={activity.id} />
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        <StatTile
+          accent
+          label="Duration"
+          icon="time"
+          value={activity.ended_at != null ? formatDuration(activity.ended_at - activity.started_at) : 'Live'}
+          style={{ flex: 1 }}
+        />
+        <StatTile label="Points" value={formatCount(pointCount)} style={{ flex: 1 }} />
+      </View>
+      <View style={{ gap: 4 }}>
+        <Field label="Started" value={formatDateTime(activity.started_at, tz)} />
+        <Field label="Ended" value={activity.ended_at != null ? formatDateTime(activity.ended_at, tz) : '–'} />
+        <Field label="last_seq" value={String(activity.last_seq)} />
+        <Field label="Time zone" value={tz} />
+        <Field label="ID" value={activity.id} />
+      </View>
     </View>
   );
 }
@@ -160,20 +167,27 @@ export default function RecordingScreen() {
   return (
     <View style={{ flex: 1 }}>
       <Stack.Screen options={{ title: recordingName(activity) }} />
-      <View style={{ padding: 16, gap: 16 }}>
+      <View style={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 16, gap: 18 }}>
         <Summary activity={activity} pointCount={points.length} />
-        <View style={{ gap: 8 }}>
-          <Button title={exporting ? 'Exporting…' : 'Export JSON'} disabled={exporting} onPress={exportJson} />
-          <View style={{ flexDirection: 'row', gap: 8 }}>
+        <View style={{ gap: 10 }}>
+          <Button
+            title={exporting ? 'Exporting…' : 'Export JSON'}
+            icon="download"
+            disabled={exporting}
+            onPress={exportJson}
+          />
+          <View style={{ flexDirection: 'row', gap: 10 }}>
             <Button
               title="Rename"
               variant="secondary"
+              icon="edit"
               onPress={() => actions.rename(activity)}
               style={{ flex: 1 }}
             />
             <Button
               title="Delete"
               variant="danger"
+              icon="trash"
               onPress={() => actions.confirmDelete(activity)}
               style={{ flex: 1 }}
             />
@@ -214,7 +228,9 @@ export default function RecordingScreen() {
             initialNumToRender={30}
             windowSize={11}
             style={{ flex: 1 }}
-            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={c.text} colors={[c.text]} />
+            }
             ListEmptyComponent={
               <ThemedText muted style={{ fontSize: 15, padding: 16 }}>
                 No points stored.

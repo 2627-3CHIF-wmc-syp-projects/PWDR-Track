@@ -38,8 +38,8 @@ export function RenameDialog({ visible, initialTitle, placeholder, maxLength, on
           onPress={onCancel}
           style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: darkColors.background, opacity: 0.6 }}
         />
-        <View style={{ backgroundColor: c.background, borderRadius: 16, padding: 20, gap: 16 }}>
-          <ThemedText weight="medium" style={{ fontSize: 20 }}>
+        <View style={{ backgroundColor: c.background, borderRadius: 20, padding: 20, gap: 16 }}>
+          <ThemedText style={{ fontSize: 22 }}>
             Rename recording
           </ThemedText>
           <TextInput
@@ -57,7 +57,7 @@ export function RenameDialog({ visible, initialTitle, placeholder, maxLength, on
               fontSize: 17,
               color: c.text,
               backgroundColor: c.surface,
-              borderColor: c.hairline,
+              borderColor: c.outline,
               borderWidth: 1,
               borderRadius: 12,
               paddingHorizontal: 14,

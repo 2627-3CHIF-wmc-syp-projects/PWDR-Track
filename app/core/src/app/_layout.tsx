@@ -7,7 +7,7 @@ import { Alert } from 'react-native';
 import { getDatabase } from '../db/database';
 import { restoreRecording } from '../lib/tracking';
 import '../tasks/locationTask';
-import { FONT_FAMILY, fontWeights, useColors } from '../theme';
+import { FONT_FAMILY, fontWeights, useColors, useScheme } from '../theme';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -32,6 +32,7 @@ async function prepare(): Promise<void> {
 
 export default function RootLayout() {
   const c = useColors();
+  const scheme = useScheme();
   const [prepared, setPrepared] = useState(false);
   // A single variable font file: weight and style stay undeclared so every fontWeight maps onto the wght axis.
   const [fontsLoaded, fontError] = useFonts([
@@ -54,14 +55,20 @@ export default function RootLayout() {
 
   return (
     <>
-      <StatusBar style="auto" />
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
+          // Sub screens: back chevron and a centered title, no back label.
           headerStyle: { backgroundColor: c.background },
           headerTintColor: c.text,
-          headerTitleStyle: { fontFamily: FONT_FAMILY, fontWeight: fontWeights.medium },
+          headerTitleAlign: 'center',
+          headerTitleStyle: { fontFamily: FONT_FAMILY, fontWeight: fontWeights.regular, fontSize: 17 },
+          headerBackButtonDisplayMode: 'minimal',
           headerShadowVisible: false,
           contentStyle: { backgroundColor: c.background },
+          // A short cross-fade replaces the platform slide transition.
+          animation: 'fade',
+          animationDuration: 150,
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

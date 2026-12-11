@@ -1,42 +1,45 @@
 import { useEffect, useState } from 'react';
-import { Alert, View } from 'react-native';
+import { Alert, ScrollView, View } from 'react-native';
+import type { BannerTone } from '../../components/Banner';
 import { Button } from '../../components/Button';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
+import { PageHeader } from '../../components/PageHeader';
+import { SectionLabel } from '../../components/SectionLabel';
+import { StatTile } from '../../components/StatTile';
 import { ThemedText } from '../../components/ThemedText';
+import { Toast } from '../../components/Toast';
 import { useThrottled, useTracking } from '../../hooks/useTracking';
 import { formatCount, formatDuration, formatTime } from '../../lib/format';
 import { pauseRecording, resumeRecording, startRecording, stopRecording } from '../../lib/tracking';
 import type { LivePosition, TrackingState } from '../../lib/trackingStore';
-import { useColors } from '../../theme';
+import { LABEL_TEXT, useColors } from '../../theme';
 
 const SCREEN_REFRESH_MS = 1000;
+
+/** Fixes less accurate than this are reported as weak GPS. */
+const WEAK_ACCURACY_M = 20;
 
 function run(action: () => Promise<void>) {
   action().catch((e: unknown) => Alert.alert('Recording', e instanceof Error ? e.message : String(e)));
 }
 
-function confirmStop() {
-  Alert.alert('Stop recording?', 'The recording is finished and cannot be resumed.', [
-    { text: 'Cancel', style: 'cancel' },
-    { text: 'Stop', style: 'destructive', onPress: () => run(stopRecording) },
-  ]);
-}
 
 function statusText({ status, transition }: TrackingState): string {
   switch (transition) {
     case 'restoring':
-      return 'Loading…';
+      return 'Loading';
     case 'starting':
-      return 'Starting…';
+      return 'Starting';
     case 'pausing':
-      return 'Pausing…';
+      return 'Pausing';
     case 'resuming':
-      return 'Resuming…';
+      return 'Resuming';
     case 'stopping':
-      return 'Stopping…';
+      return 'Finishing';
   }
   switch (status) {
     case 'idle':
-      return 'Ready to record';
+      return 'Ready';
     case 'recording':
       return 'Recording';
     case 'paused':
@@ -44,15 +47,21 @@ function statusText({ status, transition }: TrackingState): string {
   }
 }
 
-function sourceText({ status, backgroundEnabled }: TrackingState): string {
-  if (status !== 'recording') return ' ';
-  return backgroundEnabled ? 'GPS in foreground and background' : 'GPS in foreground only';
-}
+type StatusMessage = { id: string; tone: BannerTone; text: string };
 
-function positionText(position: LivePosition | null, waiting: boolean): string {
-  if (!position) return waiting ? 'Waiting for GPS fix…' : '–';
-  const accuracy = position.accuracyM != null ? `  ±${Math.round(position.accuracyM)} m` : '';
-  return `${position.lat.toFixed(6)}, ${position.lon.toFixed(6)}${accuracy}`;
+/**
+ * The toast for the current recording state, or null while idle. The id names the kind of
+ * message, so a new toast appears when the kind changes, not on every new accuracy value.
+ */
+function statusMessage(status: TrackingState['status'], position: LivePosition | null): StatusMessage | null {
+  if (status === 'idle') return null;
+  if (status === 'paused') return { id: 'paused', tone: 'info', text: 'Paused. No points are recorded until you resume.' };
+  if (!position) return { id: 'waiting', tone: 'warning', text: 'Waiting for GPS fix…' };
+  if (position.accuracyM == null) return { id: 'fix', tone: 'good', text: 'GPS fix · accuracy unknown' };
+  const accuracy = Math.round(position.accuracyM);
+  return position.accuracyM > WEAK_ACCURACY_M
+    ? { id: 'weak', tone: 'warning', text: `Weak GPS · accuracy ±${accuracy} m. Recording continues.` }
+    : { id: 'fix', tone: 'good', text: `GPS fix · accuracy ±${accuracy} m` };
 }
 
 /** Re-renders once per second while `active`, for the elapsed time. */
@@ -60,11 +69,29 @@ function useNow(active: boolean): number {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     if (!active) return;
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), SCREEN_REFRESH_MS);
-    return () => clearInterval(id);
+    const tick = () => setNow(Date.now());
+    // The first tick is deferred, so the effect does not set state synchronously.
+    const first = setTimeout(tick, 0);
+    const id = setInterval(tick, SCREEN_REFRESH_MS);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
   }, [active]);
   return now;
+}
+
+function Coordinate({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
+      <ThemedText muted style={{ fontSize: 15 }}>
+        {label}
+      </ThemedText>
+      <ThemedText selectable weight="regular" style={{ fontSize: 15, fontVariant: ['tabular-nums'] }}>
+        {value}
+      </ThemedText>
+    </View>
+  );
 }
 
 export default function RecordScreen() {
@@ -75,50 +102,113 @@ export default function RecordScreen() {
   const { status, startedAt } = tracking;
   const busy = tracking.transition != null;
   const now = useNow(status === 'recording');
+  const [confirmingFinish, setConfirmingFinish] = useState(false);
   const dotColor = status === 'recording' ? c.danger : status === 'paused' ? c.warning : c.outline;
+  const message = statusMessage(status, position);
 
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12, padding: 24 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: dotColor }} />
-        <ThemedText weight="regular" style={{ fontSize: 17 }}>
-          {statusText(tracking)}
-        </ThemedText>
-      </View>
-
-      <ThemedText weight="light" style={{ fontSize: 56, fontVariant: ['tabular-nums'] }}>
-        {startedAt != null ? formatDuration(now - startedAt) : '00:00'}
-      </ThemedText>
-      <ThemedText muted style={{ fontSize: 15, fontVariant: ['tabular-nums'] }}>
-        {status === 'idle' ? ' ' : `${formatCount(lastSeq)} points stored`}
-      </ThemedText>
-
-      <View style={{ alignItems: 'center', gap: 4, marginVertical: 12 }}>
-        <ThemedText style={{ fontSize: 17, fontVariant: ['tabular-nums'] }}>
-          {positionText(position, status === 'recording')}
-        </ThemedText>
-        <ThemedText muted style={{ fontSize: 15, fontVariant: ['tabular-nums'] }}>
-          {position ? `Last fix ${formatTime(position.recordedAt)}` : ' '}
-        </ThemedText>
-        <ThemedText muted style={{ fontSize: 15 }}>
-          {sourceText(tracking)}
-        </ThemedText>
-      </View>
-
-      {status === 'idle' ? (
-        <Button title="Start recording" disabled={busy} onPress={() => run(startRecording)} style={{ minWidth: 240 }} />
-      ) : (
-        <View style={{ flexDirection: 'row', gap: 12 }}>
-          <Button
-            title={status === 'recording' ? 'Pause' : 'Resume'}
-            variant="secondary"
-            disabled={busy}
-            onPress={() => run(status === 'recording' ? pauseRecording : resumeRecording)}
-            style={{ minWidth: 140 }}
-          />
-          <Button title="Stop" disabled={busy} onPress={confirmStop} style={{ minWidth: 140 }} />
+    <View style={{ flex: 1 }}>
+      <PageHeader title="Record" />
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 20, gap: 20 }}>
+        <View style={{ gap: 4 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: dotColor }} />
+              <ThemedText weight="medium" style={LABEL_TEXT}>
+                {statusText(tracking)}
+              </ThemedText>
+            </View>
+            <ThemedText muted style={{ fontSize: 13, fontVariant: ['tabular-nums'] }}>
+              {startedAt != null ? `Started ${formatTime(startedAt).slice(0, 5)}` : ''}
+            </ThemedText>
+          </View>
+          <ThemedText
+            weight="light"
+            style={{ fontSize: 72, lineHeight: 80, fontVariant: ['tabular-nums'] }}
+            accessibilityLabel="Elapsed time"
+          >
+            {startedAt != null ? formatDuration(now - startedAt) : '00:00'}
+          </ThemedText>
+          <ThemedText muted style={{ fontSize: 13 }}>
+            Elapsed time
+          </ThemedText>
         </View>
-      )}
+
+        <View style={{ gap: 10 }}>
+          <StatTile accent label="Points" icon="points" value={formatCount(lastSeq)} unit="stored" />
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <StatTile
+              label="Accuracy"
+              icon="locate"
+              value={position?.accuracyM != null ? `±${Math.round(position.accuracyM)}` : '–'}
+              unit={position?.accuracyM != null ? 'm' : undefined}
+              style={{ flex: 1 }}
+            />
+            <StatTile
+              label="Last fix"
+              icon="time"
+              value={position ? formatTime(position.recordedAt) : '–'}
+              style={{ flex: 1 }}
+            />
+          </View>
+        </View>
+
+        <View style={{ gap: 8 }}>
+          <SectionLabel>Position</SectionLabel>
+          <Coordinate label="Latitude" value={position ? position.lat.toFixed(6) : '–'} />
+          <Coordinate label="Longitude" value={position ? position.lon.toFixed(6) : '–'} />
+        </View>
+      </ScrollView>
+
+      {/* Finish only from pause, so an accidental tap cannot end the recording. */}
+      <View style={{ paddingHorizontal: 20, paddingTop: 8, flexDirection: 'row', gap: 10 }}>
+        {status === 'idle' && (
+          <Button
+            title="Start recording"
+            variant="accent"
+            icon="record"
+            disabled={busy}
+            onPress={() => run(startRecording)}
+            style={{ flex: 1 }}
+          />
+        )}
+        {status === 'recording' && (
+          <Button title="Pause" icon="pause" disabled={busy} onPress={() => run(pauseRecording)} style={{ flex: 1 }} />
+        )}
+        {status === 'paused' && (
+          <>
+            <Button
+              title="Resume"
+              variant="accent"
+              icon="play"
+              disabled={busy}
+              onPress={() => run(resumeRecording)}
+              style={{ flex: 1 }}
+            />
+            <Button
+              title="Finish"
+              icon="stop"
+              disabled={busy}
+              onPress={() => setConfirmingFinish(true)}
+              style={{ flex: 1 }}
+            />
+          </>
+        )}
+      </View>
+
+      <Toast id={message?.id ?? null} tone={message?.tone ?? 'info'} text={message?.text ?? ''} />
+
+      <ConfirmDialog
+        visible={confirmingFinish}
+        title="Finish recording?"
+        message="The recording is saved and cannot be resumed."
+        confirmTitle="Finish"
+        onConfirm={() => {
+          setConfirmingFinish(false);
+          run(stopRecording);
+        }}
+        onCancel={() => setConfirmingFinish(false)}
+      />
     </View>
   );
 }
