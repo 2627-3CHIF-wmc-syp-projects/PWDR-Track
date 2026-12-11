@@ -5,17 +5,20 @@ import { ThemedText } from './ThemedText';
 type Props = {
   title: string;
   onPress: () => void;
+  disabled?: boolean;
 };
 
-export function PrimaryButton({ title, onPress }: Props) {
+export function PrimaryButton({ title, onPress, disabled = false }: Props) {
   const c = useColors();
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => ({
         backgroundColor: c.primary,
-        opacity: pressed ? 0.8 : 1,
+        opacity: disabled ? 0.5 : pressed ? 0.8 : 1,
         paddingVertical: 14,
         paddingHorizontal: 24,
         borderRadius: 12,

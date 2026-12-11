@@ -1,45 +1,64 @@
-import * as Location from 'expo-location';
-import { useEffect, useState } from 'react';
+import type { LocationObject } from 'expo-location';
+import { useEffect } from 'react';
 import { Alert, View } from 'react-native';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { ThemedText } from '../components/ThemedText';
-import { startTracking, stopTracking } from '../lib/tracking';
+import { useThrottled, useTracking } from '../hooks/useTracking';
+import { restoreTracking, startTracking, stopTracking } from '../lib/tracking';
+import type { TrackingState } from '../lib/trackingStore';
 import { useColors } from '../theme';
+
+const SCREEN_REFRESH_MS = 1000;
 
 function run(action: () => Promise<void>) {
   action().catch((e: unknown) => Alert.alert('Tracking', e instanceof Error ? e.message : String(e)));
 }
 
+function statusText({ status, backgroundEnabled }: TrackingState): string {
+  switch (status) {
+    case 'idle':
+      return 'Not tracking';
+    case 'starting':
+      return 'Starting…';
+    case 'stopping':
+      return 'Stopping…';
+    case 'tracking':
+      return backgroundEnabled ? 'Tracking in foreground and background' : 'Tracking in foreground only';
+  }
+}
+
+function locationText(location: LocationObject | null, tracking: boolean): string {
+  if (!location) return tracking ? 'Waiting for GPS fix…' : '—';
+  const { latitude, longitude, accuracy } = location.coords;
+  const accuracyText = accuracy != null ? `  ±${Math.round(accuracy)} m` : '';
+  return `${latitude.toFixed(6)}, ${longitude.toFixed(6)}${accuracyText}`;
+}
+
 export default function Home() {
   const c = useColors();
-  const [loc, setLoc] = useState<Location.LocationObject | null>(null);
+  const tracking = useTracking();
+  const location = useThrottled(tracking.location, SCREEN_REFRESH_MS);
+  const active = tracking.status === 'tracking' || tracking.status === 'stopping';
+  const busy = tracking.status === 'starting' || tracking.status === 'stopping';
 
   useEffect(() => {
-    let cancelled = false;
-    let sub: Location.LocationSubscription | undefined;
-    (async () => {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted' || cancelled) return;
-      const s = await Location.watchPositionAsync(
-        { accuracy: Location.Accuracy.High, timeInterval: 2000, distanceInterval: 5 },
-        setLoc
-      );
-      if (cancelled) s.remove();
-      else sub = s;
-    })().catch((e) => console.warn('watchPosition failed', e));
-    return () => {
-      cancelled = true;
-      sub?.remove();
-    };
+    run(restoreTracking);
   }, []);
 
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12, backgroundColor: c.background }}>
-      <ThemedText muted style={{ fontSize: 17, marginBottom: 12 }}>
-        {loc ? `${loc.coords.latitude}, ${loc.coords.longitude}` : 'Waiting…'}
+      <ThemedText muted style={{ fontSize: 15 }}>
+        {statusText(tracking)}
       </ThemedText>
-      <PrimaryButton title="Start background tracking" onPress={() => run(startTracking)} />
-      <PrimaryButton title="Stop tracking" onPress={() => run(stopTracking)} />
+      <ThemedText style={{ fontSize: 17, fontVariant: ['tabular-nums'] }}>{locationText(location, active)}</ThemedText>
+      <ThemedText muted style={{ fontSize: 15, marginBottom: 12, fontVariant: ['tabular-nums'] }}>
+        {location ? `Last fix ${new Date(location.timestamp).toLocaleTimeString()}` : ' '}
+      </ThemedText>
+      <PrimaryButton
+        title={active ? 'Stop tracking' : 'Start tracking'}
+        disabled={busy}
+        onPress={() => run(active ? stopTracking : startTracking)}
+      />
     </View>
   );
 }

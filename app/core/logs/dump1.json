@@ -1,0 +1,1900 @@
+[
+  {
+    "coords": {
+      "accuracy": 27.009000778198242,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2686128,
+      "longitude": 14.251824,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796973985584
+  },
+  {
+    "coords": {
+      "accuracy": 20.479000091552734,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 204.73777770996094,
+      "latitude": 48.2685939,
+      "longitude": 14.251811,
+      "speed": 0.5662994384765625
+    },
+    "mocked": false,
+    "timestamp": 1796973989319
+  },
+  {
+    "coords": {
+      "accuracy": 22.385000228881836,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685925,
+      "longitude": 14.2517971,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796973999326
+  },
+  {
+    "coords": {
+      "accuracy": 18.413000106811523,
+      "altitude": 334.1000061035156,
+      "altitudeAccuracy": 1,
+      "heading": 118.18867492675781,
+      "latitude": 48.2685785,
+      "longitude": 14.2518368,
+      "speed": 0.8187927603721619
+    },
+    "mocked": false,
+    "timestamp": 1796974003140
+  },
+  {
+    "coords": {
+      "accuracy": 25.430999755859375,
+      "altitude": 334.1000061035156,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685886,
+      "longitude": 14.2518518,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974013144
+  },
+  {
+    "coords": {
+      "accuracy": 20.46500015258789,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 287.8316955566406,
+      "latitude": 48.2685975,
+      "longitude": 14.2518086,
+      "speed": 0.9009886384010315
+    },
+    "mocked": false,
+    "timestamp": 1796974016555
+  },
+  {
+    "coords": {
+      "accuracy": 25.922000885009766,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685987,
+      "longitude": 14.2518107,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974026552
+  },
+  {
+    "coords": {
+      "accuracy": 21.104999542236328,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 215.65066528320312,
+      "latitude": 48.2685943,
+      "longitude": 14.2518061,
+      "speed": 0.16066132485866547
+    },
+    "mocked": false,
+    "timestamp": 1796974029972
+  },
+  {
+    "coords": {
+      "accuracy": 28.87700080871582,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685911,
+      "longitude": 14.2518064,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974039974
+  },
+  {
+    "coords": {
+      "accuracy": 22.961000442504883,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 250.8202362060547,
+      "latitude": 48.2685776,
+      "longitude": 14.2517476,
+      "speed": 1.116194248199463
+    },
+    "mocked": false,
+    "timestamp": 1796974043792
+  },
+  {
+    "coords": {
+      "accuracy": 26.94300079345703,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685727,
+      "longitude": 14.2517431,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974053747
+  },
+  {
+    "coords": {
+      "accuracy": 19.77899932861328,
+      "altitude": 334.1000061035156,
+      "altitudeAccuracy": 1,
+      "heading": 107.10530090332031,
+      "latitude": 48.2685631,
+      "longitude": 14.251791,
+      "speed": 0.9830921292304993
+    },
+    "mocked": false,
+    "timestamp": 1796974057208
+  },
+  {
+    "coords": {
+      "accuracy": 20.177000045776367,
+      "altitude": 334.1000061035156,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685644,
+      "longitude": 14.2517918,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974067200
+  },
+  {
+    "coords": {
+      "accuracy": 16.89699935913086,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 261.3471374511719,
+      "latitude": 48.268563,
+      "longitude": 14.2517782,
+      "speed": 0.2795059084892273
+    },
+    "mocked": false,
+    "timestamp": 1796974070622
+  },
+  {
+    "coords": {
+      "accuracy": 22.70599937438965,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685595,
+      "longitude": 14.251776,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974080619
+  },
+  {
+    "coords": {
+      "accuracy": 19.652000427246094,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 60.0375862121582,
+      "latitude": 48.2685632,
+      "longitude": 14.2517855,
+      "speed": 0.2214982956647873
+    },
+    "mocked": false,
+    "timestamp": 1796974084037
+  },
+  {
+    "coords": {
+      "accuracy": 27.533000946044922,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268554,
+      "longitude": 14.2517938,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974094007
+  },
+  {
+    "coords": {
+      "accuracy": 20.13800048828125,
+      "altitude": 334.1000061035156,
+      "altitudeAccuracy": 1,
+      "heading": 322.880859375,
+      "latitude": 48.2685722,
+      "longitude": 14.2517731,
+      "speed": 0.6683533191680908
+    },
+    "mocked": false,
+    "timestamp": 1796974097453
+  },
+  {
+    "coords": {
+      "accuracy": 21.591999053955078,
+      "altitude": 334.1000061035156,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685728,
+      "longitude": 14.2517761,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974107458
+  },
+  {
+    "coords": {
+      "accuracy": 17.268999099731445,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 300.9046936035156,
+      "latitude": 48.268583,
+      "longitude": 14.2517503,
+      "speed": 0.5511983036994934
+    },
+    "mocked": false,
+    "timestamp": 1796974111279
+  },
+  {
+    "coords": {
+      "accuracy": 22.385000228881836,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685776,
+      "longitude": 14.2517437,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974117857
+  },
+  {
+    "coords": {
+      "accuracy": 22.38599967956543,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685771,
+      "longitude": 14.2517442,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974121282
+  },
+  {
+    "coords": {
+      "accuracy": 22.44700050354004,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268577,
+      "longitude": 14.2517446,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974122838
+  },
+  {
+    "coords": {
+      "accuracy": 19.295000076293945,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 53.681617736816406,
+      "latitude": 48.2685948,
+      "longitude": 14.2517804,
+      "speed": 1.0253690481185913
+    },
+    "mocked": false,
+    "timestamp": 1796974125102
+  },
+  {
+    "coords": {
+      "accuracy": 22.15999984741211,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685978,
+      "longitude": 14.2517833,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974135089
+  },
+  {
+    "coords": {
+      "accuracy": 17.481000900268555,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 184.292724609375,
+      "latitude": 48.2685876,
+      "longitude": 14.251782,
+      "speed": 0.2783651351928711
+    },
+    "mocked": false,
+    "timestamp": 1796974138923
+  },
+  {
+    "coords": {
+      "accuracy": 22.05900001525879,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685894,
+      "longitude": 14.2517908,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974148893
+  },
+  {
+    "coords": {
+      "accuracy": 17.98900032043457,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 171.3266143798828,
+      "latitude": 48.2685526,
+      "longitude": 14.2517991,
+      "speed": 1.0150818824768066
+    },
+    "mocked": false,
+    "timestamp": 1796974152751
+  },
+  {
+    "coords": {
+      "accuracy": 23.240999221801758,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685553,
+      "longitude": 14.2517943,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974162841
+  },
+  {
+    "coords": {
+      "accuracy": 17.441999435424805,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685553,
+      "longitude": 14.2517997,
+      "speed": 0.09762603789567947
+    },
+    "mocked": false,
+    "timestamp": 1796974166574
+  },
+  {
+    "coords": {
+      "accuracy": 18.985000610351562,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685558,
+      "longitude": 14.2518062,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974176583
+  },
+  {
+    "coords": {
+      "accuracy": 15.932000160217285,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 311.9015808105469,
+      "latitude": 48.2685827,
+      "longitude": 14.2517611,
+      "speed": 1.1194021701812744
+    },
+    "mocked": false,
+    "timestamp": 1796974180396
+  },
+  {
+    "coords": {
+      "accuracy": 22.17799949645996,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685839,
+      "longitude": 14.2517683,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974190374
+  },
+  {
+    "coords": {
+      "accuracy": 17.054000854492188,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 97.33531188964844,
+      "latitude": 48.2685805,
+      "longitude": 14.2518063,
+      "speed": 0.6999058127403259
+    },
+    "mocked": false,
+    "timestamp": 1796974194221
+  },
+  {
+    "coords": {
+      "accuracy": 19.975000381469727,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685821,
+      "longitude": 14.2518191,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974204197
+  },
+  {
+    "coords": {
+      "accuracy": 16.29199981689453,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 291.5063171386719,
+      "latitude": 48.2685957,
+      "longitude": 14.251767,
+      "speed": 1.0191724300384521
+    },
+    "mocked": false,
+    "timestamp": 1796974208045
+  },
+  {
+    "coords": {
+      "accuracy": 21.95800018310547,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685983,
+      "longitude": 14.2517649,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974218038
+  },
+  {
+    "coords": {
+      "accuracy": 16.933000564575195,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 148.56483459472656,
+      "latitude": 48.2685732,
+      "longitude": 14.251788,
+      "speed": 0.8044231534004211
+    },
+    "mocked": false,
+    "timestamp": 1796974221869
+  },
+  {
+    "coords": {
+      "accuracy": 21.121000289916992,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685696,
+      "longitude": 14.2517785,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974231858
+  },
+  {
+    "coords": {
+      "accuracy": 19.145999908447266,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 297.3438720703125,
+      "latitude": 48.2685802,
+      "longitude": 14.251748,
+      "speed": 0.6317880153656006
+    },
+    "mocked": false,
+    "timestamp": 1796974235693
+  },
+  {
+    "coords": {
+      "accuracy": 27.812999725341797,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685833,
+      "longitude": 14.2517615,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974245718
+  },
+  {
+    "coords": {
+      "accuracy": 22.768999099731445,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 230.1219940185547,
+      "latitude": 48.2685737,
+      "longitude": 14.2517441,
+      "speed": 0.4033731520175934
+    },
+    "mocked": false,
+    "timestamp": 1796974249516
+  },
+  {
+    "coords": {
+      "accuracy": 28.892000198364258,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685708,
+      "longitude": 14.2517463,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974259508
+  },
+  {
+    "coords": {
+      "accuracy": 21.166000366210938,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 42.02416229248047,
+      "latitude": 48.2685893,
+      "longitude": 14.2517712,
+      "speed": 0.6646661758422852
+    },
+    "mocked": false,
+    "timestamp": 1796974263341
+  },
+  {
+    "coords": {
+      "accuracy": 22.402000427246094,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685855,
+      "longitude": 14.2517653,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974273328
+  },
+  {
+    "coords": {
+      "accuracy": 17.868000030517578,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 335.95831298828125,
+      "latitude": 48.2685951,
+      "longitude": 14.2517589,
+      "speed": 0.28631895780563354
+    },
+    "mocked": false,
+    "timestamp": 1796974277165
+  },
+  {
+    "coords": {
+      "accuracy": 23.70599937438965,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2686019,
+      "longitude": 14.2517501,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974287161
+  },
+  {
+    "coords": {
+      "accuracy": 18.333999633789062,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 159.16241455078125,
+      "latitude": 48.2685645,
+      "longitude": 14.2517716,
+      "speed": 1.0868792533874512
+    },
+    "mocked": false,
+    "timestamp": 1796974290989
+  },
+  {
+    "coords": {
+      "accuracy": 23.243000030517578,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685662,
+      "longitude": 14.2517713,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974301076
+  },
+  {
+    "coords": {
+      "accuracy": 17.84600067138672,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 26.047292709350586,
+      "latitude": 48.2685755,
+      "longitude": 14.2517781,
+      "speed": 0.2885277569293976
+    },
+    "mocked": false,
+    "timestamp": 1796974304814
+  },
+  {
+    "coords": {
+      "accuracy": 20.702999114990234,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685861,
+      "longitude": 14.2517713,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974314892
+  },
+  {
+    "coords": {
+      "accuracy": 16.625,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 212.8330841064453,
+      "latitude": 48.2685721,
+      "longitude": 14.2517581,
+      "speed": 0.4600200057029724
+    },
+    "mocked": false,
+    "timestamp": 1796974318638
+  },
+  {
+    "coords": {
+      "accuracy": 21.05900001525879,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685734,
+      "longitude": 14.2517553,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974328725
+  },
+  {
+    "coords": {
+      "accuracy": 16.42799949645996,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 347.0614318847656,
+      "latitude": 48.2685862,
+      "longitude": 14.2517509,
+      "speed": 0.36988720297813416
+    },
+    "mocked": false,
+    "timestamp": 1796974332463
+  },
+  {
+    "coords": {
+      "accuracy": 20.283000946044922,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685891,
+      "longitude": 14.2517527,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974342464
+  },
+  {
+    "coords": {
+      "accuracy": 16.635000228881836,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 136.94393920898438,
+      "latitude": 48.2685549,
+      "longitude": 14.2518006,
+      "speed": 1.292715311050415
+    },
+    "mocked": false,
+    "timestamp": 1796974346284
+  },
+  {
+    "coords": {
+      "accuracy": 21.7189998626709,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685556,
+      "longitude": 14.2517982,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974356382
+  },
+  {
+    "coords": {
+      "accuracy": 21.719999313354492,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685552,
+      "longitude": 14.2517987,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974356358
+  },
+  {
+    "coords": {
+      "accuracy": 18.833999633789062,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 37.1312141418457,
+      "latitude": 48.2685736,
+      "longitude": 14.2518187,
+      "speed": 0.6471192240715027
+    },
+    "mocked": false,
+    "timestamp": 1796974360108
+  },
+  {
+    "coords": {
+      "accuracy": 22.56999969482422,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685727,
+      "longitude": 14.2518089,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974370168
+  },
+  {
+    "coords": {
+      "accuracy": 17.867000579833984,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 7.948056221008301,
+      "latitude": 48.2686021,
+      "longitude": 14.2518152,
+      "speed": 0.8278530240058899
+    },
+    "mocked": false,
+    "timestamp": 1796974373933
+  },
+  {
+    "coords": {
+      "accuracy": 22.125999450683594,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2686025,
+      "longitude": 14.2518158,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974382818
+  },
+  {
+    "coords": {
+      "accuracy": 22.12299919128418,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268602,
+      "longitude": 14.2518157,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974383957
+  },
+  {
+    "coords": {
+      "accuracy": 19.125999450683594,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 172.18365478515625,
+      "latitude": 48.2685543,
+      "longitude": 14.2518256,
+      "speed": 1.2819045782089233
+    },
+    "mocked": false,
+    "timestamp": 1796974387451
+  },
+  {
+    "coords": {
+      "accuracy": 22.5939998626709,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685564,
+      "longitude": 14.2518293,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974397506
+  },
+  {
+    "coords": {
+      "accuracy": 20.180999755859375,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 305.1632080078125,
+      "latitude": 48.2685698,
+      "longitude": 14.2518007,
+      "speed": 0.6465476155281067
+    },
+    "mocked": false,
+    "timestamp": 1796974401273
+  },
+  {
+    "coords": {
+      "accuracy": 31.589000701904297,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685679,
+      "longitude": 14.2517917,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974407590
+  },
+  {
+    "coords": {
+      "accuracy": 31.586999893188477,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268567,
+      "longitude": 14.2517927,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974411326
+  },
+  {
+    "coords": {
+      "accuracy": 21.735000610351562,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 61.12166213989258,
+      "latitude": 48.2685717,
+      "longitude": 14.251805,
+      "speed": 0.22350971400737762
+    },
+    "mocked": false,
+    "timestamp": 1796974415099
+  },
+  {
+    "coords": {
+      "accuracy": 19.145000457763672,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685713,
+      "longitude": 14.2518042,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974425096
+  },
+  {
+    "coords": {
+      "accuracy": 21.499000549316406,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 189.0801239013672,
+      "latitude": 48.2685155,
+      "longitude": 14.2517908,
+      "speed": 1.5657174587249756
+    },
+    "mocked": false,
+    "timestamp": 1796974428922
+  },
+  {
+    "coords": {
+      "accuracy": 37.12300109863281,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268525,
+      "longitude": 14.2517854,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974438909
+  },
+  {
+    "coords": {
+      "accuracy": 28.674999237060547,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 346.4174499511719,
+      "latitude": 48.2685374,
+      "longitude": 14.2517811,
+      "speed": 0.3680168390274048
+    },
+    "mocked": false,
+    "timestamp": 1796974442336
+  },
+  {
+    "coords": {
+      "accuracy": 34.972999572753906,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685305,
+      "longitude": 14.251778,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974452324
+  },
+  {
+    "coords": {
+      "accuracy": 23.910999298095703,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 72.46231079101562,
+      "latitude": 48.2685419,
+      "longitude": 14.2518315,
+      "speed": 0.9753137230873108
+    },
+    "mocked": false,
+    "timestamp": 1796974456161
+  },
+  {
+    "coords": {
+      "accuracy": 22.187999725341797,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685407,
+      "longitude": 14.2518233,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974466135
+  },
+  {
+    "coords": {
+      "accuracy": 19.19300079345703,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 340.143798828125,
+      "latitude": 48.2685769,
+      "longitude": 14.2518037,
+      "speed": 1.0517498254776
+    },
+    "mocked": false,
+    "timestamp": 1796974469985
+  },
+  {
+    "coords": {
+      "accuracy": 28.725000381469727,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685732,
+      "longitude": 14.2518079,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974479983
+  },
+  {
+    "coords": {
+      "accuracy": 22.889999389648438,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 230.4460906982422,
+      "latitude": 48.2685616,
+      "longitude": 14.2517866,
+      "speed": 0.49245062470436096
+    },
+    "mocked": false,
+    "timestamp": 1796974483807
+  },
+  {
+    "coords": {
+      "accuracy": 28.00200080871582,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685646,
+      "longitude": 14.251789,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974493762
+  },
+  {
+    "coords": {
+      "accuracy": 22.006000518798828,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 39.265220642089844,
+      "latitude": 48.2685772,
+      "longitude": 14.2518046,
+      "speed": 0.482724130153656
+    },
+    "mocked": false,
+    "timestamp": 1796974497223
+  },
+  {
+    "coords": {
+      "accuracy": 27.10300064086914,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685707,
+      "longitude": 14.2518004,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974504702
+  },
+  {
+    "coords": {
+      "accuracy": 27.10300064086914,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685699,
+      "longitude": 14.2517996,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974507192
+  },
+  {
+    "coords": {
+      "accuracy": 19.95199966430664,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 292.31494140625,
+      "latitude": 48.268581,
+      "longitude": 14.2517605,
+      "speed": 0.6658595204353333
+    },
+    "mocked": false,
+    "timestamp": 1796974511047
+  },
+  {
+    "coords": {
+      "accuracy": 20.847999572753906,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685816,
+      "longitude": 14.2517635,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974521022
+  },
+  {
+    "coords": {
+      "accuracy": 16.700000762939453,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 227.82606506347656,
+      "latitude": 48.2685727,
+      "longitude": 14.2517488,
+      "speed": 0.4012245833873749
+    },
+    "mocked": false,
+    "timestamp": 1796974524462
+  },
+  {
+    "coords": {
+      "accuracy": 21.20199966430664,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685784,
+      "longitude": 14.2517575,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974534447
+  },
+  {
+    "coords": {
+      "accuracy": 17.315000534057617,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 162.74044799804688,
+      "latitude": 48.2685744,
+      "longitude": 14.2517592,
+      "speed": 0.11503470689058304
+    },
+    "mocked": false,
+    "timestamp": 1796974538283
+  },
+  {
+    "coords": {
+      "accuracy": 22.523000717163086,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685777,
+      "longitude": 14.2517617,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974548357
+  },
+  {
+    "coords": {
+      "accuracy": 17.645000457763672,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 129.24322509765625,
+      "latitude": 48.2685569,
+      "longitude": 14.2517997,
+      "speed": 1.0159876346588135
+    },
+    "mocked": false,
+    "timestamp": 1796974551701
+  },
+  {
+    "coords": {
+      "accuracy": 21.559999465942383,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685542,
+      "longitude": 14.2517967,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974561718
+  },
+  {
+    "coords": {
+      "accuracy": 17.597999572753906,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 304.1794128417969,
+      "latitude": 48.2686047,
+      "longitude": 14.2516852,
+      "speed": 2.4832112789154053
+    },
+    "mocked": false,
+    "timestamp": 1796974565522
+  },
+  {
+    "coords": {
+      "accuracy": 21.518999099731445,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2686059,
+      "longitude": 14.25168,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974575528
+  },
+  {
+    "coords": {
+      "accuracy": 17.27899932861328,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 119.84671783447266,
+      "latitude": 48.2685626,
+      "longitude": 14.2517935,
+      "speed": 2.65749454498291
+    },
+    "mocked": false,
+    "timestamp": 1796974578939
+  },
+  {
+    "coords": {
+      "accuracy": 22.67099952697754,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268564,
+      "longitude": 14.2517819,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974588935
+  },
+  {
+    "coords": {
+      "accuracy": 17.985000610351562,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 358.5067443847656,
+      "latitude": 48.2685972,
+      "longitude": 14.2517806,
+      "speed": 0.9112262725830078
+    },
+    "mocked": false,
+    "timestamp": 1796974592761
+  },
+  {
+    "coords": {
+      "accuracy": 22.64900016784668,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685985,
+      "longitude": 14.2517808,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974602746
+  },
+  {
+    "coords": {
+      "accuracy": 18.791000366210938,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 258.2982482910156,
+      "latitude": 48.2685909,
+      "longitude": 14.2517263,
+      "speed": 1.1210718154907227
+    },
+    "mocked": false,
+    "timestamp": 1796974606178
+  },
+  {
+    "coords": {
+      "accuracy": 24.138999938964844,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685923,
+      "longitude": 14.2517199,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974616181
+  },
+  {
+    "coords": {
+      "accuracy": 18.67300033569336,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 143.1739501953125,
+      "latitude": 48.2685523,
+      "longitude": 14.2517651,
+      "speed": 1.3645808696746826
+    },
+    "mocked": false,
+    "timestamp": 1796974620000
+  },
+  {
+    "coords": {
+      "accuracy": 23.260000228881836,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268554,
+      "longitude": 14.2517734,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974629996
+  },
+  {
+    "coords": {
+      "accuracy": 18.365999221801758,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 42.67583465576172,
+      "latitude": 48.2685771,
+      "longitude": 14.2518052,
+      "speed": 0.8594809770584106
+    },
+    "mocked": false,
+    "timestamp": 1796974633826
+  },
+  {
+    "coords": {
+      "accuracy": 23.134000778198242,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685766,
+      "longitude": 14.2518085,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974643890
+  },
+  {
+    "coords": {
+      "accuracy": 18.017000198364258,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 194.71836853027344,
+      "latitude": 48.2685478,
+      "longitude": 14.251797,
+      "speed": 0.828294575214386
+    },
+    "mocked": false,
+    "timestamp": 1796974647648
+  },
+  {
+    "coords": {
+      "accuracy": 22,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685485,
+      "longitude": 14.2517881,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974657735
+  },
+  {
+    "coords": {
+      "accuracy": 17.680999755859375,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 37.178829193115234,
+      "latitude": 48.2685845,
+      "longitude": 14.2518293,
+      "speed": 1.2670011520385742
+    },
+    "mocked": false,
+    "timestamp": 1796974661475
+  },
+  {
+    "coords": {
+      "accuracy": 22.76300048828125,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685835,
+      "longitude": 14.2518203,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974671468
+  },
+  {
+    "coords": {
+      "accuracy": 18.158000946044922,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 201.57342529296875,
+      "latitude": 48.2685495,
+      "longitude": 14.2518003,
+      "speed": 1.0012249946594238
+    },
+    "mocked": false,
+    "timestamp": 1796974675298
+  },
+  {
+    "coords": {
+      "accuracy": 22.238000869750977,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685539,
+      "longitude": 14.2518069,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974685394
+  },
+  {
+    "coords": {
+      "accuracy": 17.382999420166016,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 339.6714782714844,
+      "latitude": 48.2685705,
+      "longitude": 14.2517975,
+      "speed": 0.5434643626213074
+    },
+    "mocked": false,
+    "timestamp": 1796974688813
+  },
+  {
+    "coords": {
+      "accuracy": 22.329999923706055,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685725,
+      "longitude": 14.251794,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974698870
+  },
+  {
+    "coords": {
+      "accuracy": 20.003000259399414,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 252.04637145996094,
+      "latitude": 48.2685672,
+      "longitude": 14.2517699,
+      "speed": 0.4722268283367157
+    },
+    "mocked": false,
+    "timestamp": 1796974702641
+  },
+  {
+    "coords": {
+      "accuracy": 30.111000061035156,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685681,
+      "longitude": 14.2517724,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974712616
+  },
+  {
+    "coords": {
+      "accuracy": 21.849000930786133,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 19.864347457885742,
+      "latitude": 48.2685847,
+      "longitude": 14.2517814,
+      "speed": 0.469831645488739
+    },
+    "mocked": false,
+    "timestamp": 1796974716462
+  },
+  {
+    "coords": {
+      "accuracy": 23.54199981689453,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268585,
+      "longitude": 14.2517755,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974726442
+  },
+  {
+    "coords": {
+      "accuracy": 18.349000930786133,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 315.8110046386719,
+      "latitude": 48.2686093,
+      "longitude": 14.25174,
+      "speed": 0.9264980554580688
+    },
+    "mocked": false,
+    "timestamp": 1796974730284
+  },
+  {
+    "coords": {
+      "accuracy": 22.788000106811523,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2686076,
+      "longitude": 14.2517454,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974740367
+  },
+  {
+    "coords": {
+      "accuracy": 17.850000381469727,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 150.47415161132812,
+      "latitude": 48.2685536,
+      "longitude": 14.2517913,
+      "speed": 1.932850956916809
+    },
+    "mocked": false,
+    "timestamp": 1796974743700
+  },
+  {
+    "coords": {
+      "accuracy": 21.406999588012695,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685503,
+      "longitude": 14.2517841,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974753719
+  },
+  {
+    "coords": {
+      "accuracy": 16.746000289916992,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 21.80309295654297,
+      "latitude": 48.2685784,
+      "longitude": 14.2518009,
+      "speed": 0.8310081958770752
+    },
+    "mocked": false,
+    "timestamp": 1796974757524
+  },
+  {
+    "coords": {
+      "accuracy": 20.16699981689453,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268575,
+      "longitude": 14.2518105,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974767508
+  },
+  {
+    "coords": {
+      "accuracy": 16.535999298095703,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 303.5694885253906,
+      "latitude": 48.2686094,
+      "longitude": 14.2517324,
+      "speed": 1.901876449584961
+    },
+    "mocked": false,
+    "timestamp": 1796974770938
+  },
+  {
+    "coords": {
+      "accuracy": 21.42099952697754,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2686146,
+      "longitude": 14.2517202,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974780936
+  },
+  {
+    "coords": {
+      "accuracy": 17.264999389648438,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 130.52145385742188,
+      "latitude": 48.2685793,
+      "longitude": 14.2517822,
+      "speed": 1.487243890762329
+    },
+    "mocked": false,
+    "timestamp": 1796974784760
+  },
+  {
+    "coords": {
+      "accuracy": 21.889999389648438,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685725,
+      "longitude": 14.2517797,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974791410
+  },
+  {
+    "coords": {
+      "accuracy": 22.023000717163086,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685732,
+      "longitude": 14.2517782,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974791930
+  },
+  {
+    "coords": {
+      "accuracy": 22.070999145507812,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685739,
+      "longitude": 14.2517772,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974794719
+  },
+  {
+    "coords": {
+      "accuracy": 19.54800033569336,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 105.33924865722656,
+      "latitude": 48.2685689,
+      "longitude": 14.2518041,
+      "speed": 0.48121118545532227
+    },
+    "mocked": false,
+    "timestamp": 1796974798176
+  },
+  {
+    "coords": {
+      "accuracy": 28.31599998474121,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685676,
+      "longitude": 14.2518087,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974808104
+  },
+  {
+    "coords": {
+      "accuracy": 22.176000595092773,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 209.36376953125,
+      "latitude": 48.2685569,
+      "longitude": 14.2517994,
+      "speed": 0.36059674620628357
+    },
+    "mocked": false,
+    "timestamp": 1796974811590
+  },
+  {
+    "coords": {
+      "accuracy": 26.284000396728516,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685608,
+      "longitude": 14.251794,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974821524
+  },
+  {
+    "coords": {
+      "accuracy": 26.239999771118164,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.268561,
+      "longitude": 14.2517941,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974823272
+  },
+  {
+    "coords": {
+      "accuracy": 23.969999313354492,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 265.25286865234375,
+      "latitude": 48.2685598,
+      "longitude": 14.2517741,
+      "speed": 0.5457807779312134
+    },
+    "mocked": false,
+    "timestamp": 1796974825005
+  },
+  {
+    "coords": {
+      "accuracy": 32.244998931884766,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685626,
+      "longitude": 14.2517701,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974834971
+  },
+  {
+    "coords": {
+      "accuracy": 22.652999877929688,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 11.491510391235352,
+      "latitude": 48.2685852,
+      "longitude": 14.2517773,
+      "speed": 0.6710893511772156
+    },
+    "mocked": false,
+    "timestamp": 1796974838422
+  },
+  {
+    "coords": {
+      "accuracy": 20.898000717163086,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685832,
+      "longitude": 14.2517684,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974848402
+  },
+  {
+    "coords": {
+      "accuracy": 16.775999069213867,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 121.89741516113281,
+      "latitude": 48.2685772,
+      "longitude": 14.2517829,
+      "speed": 0.30785879492759705
+    },
+    "mocked": false,
+    "timestamp": 1796974852242
+  },
+  {
+    "coords": {
+      "accuracy": 21.947999954223633,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685766,
+      "longitude": 14.2517829,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974862224
+  },
+  {
+    "coords": {
+      "accuracy": 17.60099983215332,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 278.86285400390625,
+      "latitude": 48.2685808,
+      "longitude": 14.2517428,
+      "speed": 0.7378847599029541
+    },
+    "mocked": false,
+    "timestamp": 1796974866068
+  },
+  {
+    "coords": {
+      "accuracy": 21.39299964904785,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685775,
+      "longitude": 14.2517337,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974876039
+  },
+  {
+    "coords": {
+      "accuracy": 17.32200050354004,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 7.957837104797363,
+      "latitude": 48.2686083,
+      "longitude": 14.2517404,
+      "speed": 0.84969562292099
+    },
+    "mocked": false,
+    "timestamp": 1796974879893
+  },
+  {
+    "coords": {
+      "accuracy": 21.56999969482422,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2686072,
+      "longitude": 14.2517392,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974889871
+  },
+  {
+    "coords": {
+      "accuracy": 17.113000869750977,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 124.8035888671875,
+      "latitude": 48.268584,
+      "longitude": 14.2517894,
+      "speed": 1.1135139465332031
+    },
+    "mocked": false,
+    "timestamp": 1796974893716
+  },
+  {
+    "coords": {
+      "accuracy": 21.493999481201172,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685833,
+      "longitude": 14.2517897,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974903719
+  },
+  {
+    "coords": {
+      "accuracy": 17.113000869750977,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 288.1174011230469,
+      "latitude": 48.2685852,
+      "longitude": 14.251781,
+      "speed": 0.16631317138671875
+    },
+    "mocked": false,
+    "timestamp": 1796974907542
+  },
+  {
+    "coords": {
+      "accuracy": 21.198999404907227,
+      "altitude": 334.20001220703125,
+      "altitudeAccuracy": 1,
+      "heading": 0,
+      "latitude": 48.2685876,
+      "longitude": 14.2517773,
+      "speed": 0
+    },
+    "mocked": false,
+    "timestamp": 1796974917533
+  }
+]
