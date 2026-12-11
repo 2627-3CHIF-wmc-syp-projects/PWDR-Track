@@ -21,6 +21,8 @@ const ICONS = {
   points: { ios: 'mappin.and.ellipse', android: 'location_on', web: 'location_on' },
   time: { ios: 'clock', android: 'schedule', web: 'schedule' },
   download: { ios: 'square.and.arrow.down', android: 'download', web: 'download' },
+  expand: { ios: 'arrow.up.left.and.arrow.down.right', android: 'open_in_full', web: 'open_in_full' },
+  collapse: { ios: 'arrow.down.right.and.arrow.up.left', android: 'close_fullscreen', web: 'close_fullscreen' },
   edit: { ios: 'pencil', android: 'edit', web: 'edit' },
   trash: { ios: 'trash', android: 'delete', web: 'delete' },
 } as const;

@@ -1,6 +1,6 @@
 import Storage from 'expo-sqlite/kv-store';
 import { useSyncExternalStore } from 'react';
-import { Appearance } from 'react-native';
+import { Appearance, Platform } from 'react-native';
 
 /**
  * The theme chosen in Settings. Stored in the key-value store of expo-sqlite, which reads
@@ -25,8 +25,13 @@ function readStored(): ThemePreference {
   }
 }
 
-/** Overrides the native appearance as well, so alerts, the keyboard and the status bar match. */
+/**
+ * Overrides the native appearance as well, so alerts, the keyboard and the status bar match.
+ * Skipped on web, where react-native-web's `Appearance` has no `setColorScheme`. This module
+ * also runs during the web server export that release builds perform.
+ */
 function applyToNative(preference: ThemePreference): void {
+  if (Platform.OS === 'web') return;
   Appearance.setColorScheme(preference === 'system' ? 'auto' : preference);
 }
 

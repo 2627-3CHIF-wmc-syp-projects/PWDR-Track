@@ -168,6 +168,21 @@ export async function getPoints(activityId: string): Promise<LocationPointRow[]>
   );
 }
 
+/** The columns needed to draw a recording on the map. */
+export type TrackPoint = Pick<LocationPointRow, 'seq' | 'recorded_at' | 'lat' | 'lon' | 'accuracy_m'>;
+
+/** Points of a recording with `seq` above `afterSeq`, in `seq` order. Pass 0 for all points. */
+export async function getTrackPoints(activityId: string, afterSeq: number): Promise<TrackPoint[]> {
+  const db = await getDatabase();
+  return db.getAllAsync<TrackPoint>(
+    `select seq, recorded_at, lat, lon, accuracy_m from location_points
+     where activity_id = ? and seq > ?
+     order by seq`,
+    activityId,
+    afterSeq
+  );
+}
+
 /** The point with the highest `seq`, or `null` if the recording has none. */
 export async function getNewestPoint(activityId: string): Promise<LocationPointRow | null> {
   const db = await getDatabase();
