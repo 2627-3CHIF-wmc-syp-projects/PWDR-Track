@@ -1,20 +1,45 @@
-import type { LocationObject } from 'expo-location';
-
 /**
- * In-memory tracking state shared by the UI, the foreground watcher, and the background task.
- * It has no dependencies so that the background task can import it without a cycle.
+ * In-memory recording state shared by the UI, the foreground watcher, and the background task.
+ * The database is the source of truth; this store mirrors it for the screen. It has no
+ * dependencies so that every module can import it without a cycle.
  */
-export type TrackingStatus = 'idle' | 'starting' | 'tracking' | 'stopping';
+export type RecordingStatus = 'idle' | 'recording' | 'paused';
 
-export type TrackingState = {
-  status: TrackingStatus;
-  /** True when the background task runs alongside the foreground watcher. */
-  backgroundEnabled: boolean;
-  /** Newest fix from either source. */
-  location: LocationObject | null;
+/** A state change in progress; the controls are disabled while it is set. */
+export type Transition = 'restoring' | 'starting' | 'pausing' | 'resuming' | 'stopping';
+
+export type LivePosition = {
+  recordedAt: number;
+  lat: number;
+  lon: number;
+  accuracyM: number | null;
 };
 
-let state: TrackingState = { status: 'idle', backgroundEnabled: false, location: null };
+export type TrackingState = {
+  status: RecordingStatus;
+  transition: Transition | null;
+  /** The active recording, set while recording or paused. */
+  activityId: string | null;
+  startedAt: number | null;
+  /** Highest stored `seq` of the active recording. */
+  lastSeq: number;
+  /** True when the background task runs alongside the foreground watcher. */
+  backgroundEnabled: boolean;
+  /** Newest fix from either source, or the newest stored point after a restore. */
+  position: LivePosition | null;
+};
+
+const IDLE: TrackingState = {
+  status: 'idle',
+  transition: null,
+  activityId: null,
+  startedAt: null,
+  lastSeq: 0,
+  backgroundEnabled: false,
+  position: null,
+};
+
+let state: TrackingState = IDLE;
 const listeners = new Set<() => void>();
 
 export function getTrackingState(): TrackingState {
@@ -33,13 +58,12 @@ export function updateTrackingState(patch: Partial<TrackingState>): void {
   listeners.forEach((listener) => listener());
 }
 
-/**
- * Stores the newest fix of a batch. Fixes older than the current one are dropped, because the
- * foreground watcher and the background task report overlapping positions.
- */
-export function recordLocations(locations: readonly LocationObject[]): void {
-  if (!locations.length) return;
-  const newest = locations.reduce((a, b) => (b.timestamp > a.timestamp ? b : a));
-  if (state.location && newest.timestamp <= state.location.timestamp) return;
-  updateTrackingState({ location: newest });
+export function resetTrackingState(): void {
+  updateTrackingState(IDLE);
+}
+
+/** Shows a fix on screen unless a newer one is already shown. */
+export function showPosition(position: LivePosition): void {
+  if (state.position && position.recordedAt <= state.position.recordedAt) return;
+  updateTrackingState({ position });
 }

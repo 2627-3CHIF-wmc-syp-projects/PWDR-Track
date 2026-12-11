@@ -1,10 +1,28 @@
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
+import {
+  createActivity,
+  deleteActivity,
+  finishActivity,
+  getActiveActivity,
+  getNewestPoint,
+  setActivityPaused,
+} from '../db/activities';
 import { LOCATION_TASK } from '../tasks/locationTask';
-import { getTrackingState, recordLocations, updateTrackingState } from './trackingStore';
+import { ingestLocations } from './ingest';
+import {
+  getTrackingState,
+  resetTrackingState,
+  updateTrackingState,
+  type Transition,
+} from './trackingStore';
 
 const FOREGROUND_FIX_INTERVAL_MS = 1000;
 const BACKGROUND_FIX_INTERVAL_MS = 500;
+
+// ---------------------------------------------------------------------------------------------
+// GPS sources
+// ---------------------------------------------------------------------------------------------
 
 let foregroundWatch: Location.LocationSubscription | null = null;
 
@@ -12,7 +30,9 @@ async function startForegroundWatch(): Promise<void> {
   if (foregroundWatch) return;
   foregroundWatch = await Location.watchPositionAsync(
     { accuracy: Location.Accuracy.High, timeInterval: FOREGROUND_FIX_INTERVAL_MS, distanceInterval: 0 },
-    (location) => recordLocations([location]),
+    (location) => {
+      ingestLocations([location]).catch((e: unknown) => console.error('Storing foreground fix failed:', e));
+    },
     (reason) => console.warn('Foreground location watch failed:', reason)
   );
 }
@@ -44,7 +64,7 @@ async function startBackgroundTask(): Promise<boolean> {
       timeInterval: BACKGROUND_FIX_INTERVAL_MS,
       distanceInterval: 0.5,
       foregroundService: {
-        notificationTitle: 'Tracking your route',
+        notificationTitle: 'Recording your route',
         notificationBody: 'GPS is active in the background',
         killServiceOnDestroy: false,
       },
@@ -56,58 +76,164 @@ async function startBackgroundTask(): Promise<boolean> {
   }
 }
 
-async function stopAll(): Promise<void> {
-  stopForegroundWatch();
-  if (await backgroundTaskRunning()) await Location.stopLocationUpdatesAsync(LOCATION_TASK);
+async function requireForegroundPermission(): Promise<void> {
+  const permission = await Location.requestForegroundPermissionsAsync();
+  if (!permission.granted) throw new Error('Location permission was denied.');
 }
 
 /**
  * Starts the foreground watcher and, if background location is allowed, the background task.
- * Without background permission, tracking continues in the foreground only.
+ * Returns whether the background task runs. Without it, recording continues in the foreground only.
  */
-export async function startTracking(): Promise<void> {
-  if (getTrackingState().status !== 'idle') return;
-  updateTrackingState({ status: 'starting', location: null });
+async function startGps(): Promise<boolean> {
   try {
-    const foreground = await Location.requestForegroundPermissionsAsync();
-    if (!foreground.granted) throw new Error('Location permission was denied.');
-
+    await requireForegroundPermission();
     await startForegroundWatch();
-    const backgroundEnabled = (await backgroundTrackingAllowed()) && (await startBackgroundTask());
-    updateTrackingState({ status: 'tracking', backgroundEnabled });
+    return (await backgroundTrackingAllowed()) && (await startBackgroundTask());
   } catch (e) {
-    await stopAll().catch(() => undefined);
-    updateTrackingState({ status: 'idle', backgroundEnabled: false });
+    await stopGps().catch(() => undefined);
     throw e;
   }
 }
 
-export async function stopTracking(): Promise<void> {
-  if (getTrackingState().status !== 'tracking') return;
-  updateTrackingState({ status: 'stopping' });
+async function stopGps(): Promise<void> {
+  stopForegroundWatch();
+  if (await backgroundTaskRunning()) await Location.stopLocationUpdatesAsync(LOCATION_TASK);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Recording controls
+// ---------------------------------------------------------------------------------------------
+
+/** Runs one state change at a time; a second request while one is in progress is ignored. */
+async function runTransition(transition: Transition, action: () => Promise<void>): Promise<void> {
+  if (getTrackingState().transition) return;
+  updateTrackingState({ transition });
   try {
-    await stopAll();
+    await action();
   } finally {
-    updateTrackingState({ status: 'idle', backgroundEnabled: false });
+    updateTrackingState({ transition: null });
   }
+}
+
+/** Creates a recording and starts GPS. */
+export function startRecording(): Promise<void> {
+  return runTransition('starting', async () => {
+    if (getTrackingState().status !== 'idle') return;
+    // Ask before creating the row, so a denial does not leave an empty recording behind.
+    await requireForegroundPermission();
+    const activity = await createActivity();
+    updateTrackingState({
+      activityId: activity.id,
+      startedAt: activity.started_at,
+      lastSeq: 0,
+      position: null,
+    });
+    try {
+      const backgroundEnabled = await startGps();
+      updateTrackingState({ status: 'recording', backgroundEnabled });
+    } catch (e) {
+      await deleteActivity(activity.id).catch(() => undefined);
+      resetTrackingState();
+      throw e;
+    }
+  });
+}
+
+/** Marks the recording as paused and stops GPS. Fixes that arrive late are dropped. */
+export function pauseRecording(): Promise<void> {
+  return runTransition('pausing', async () => {
+    const { status, activityId } = getTrackingState();
+    if (status !== 'recording' || !activityId) return;
+    await setActivityPaused(activityId, true);
+    updateTrackingState({ status: 'paused', backgroundEnabled: false });
+    await stopGps();
+  });
+}
+
+/** Marks the recording as recording again and restarts GPS. */
+export function resumeRecording(): Promise<void> {
+  return runTransition('resuming', async () => {
+    const { status, activityId } = getTrackingState();
+    if (status !== 'paused' || !activityId) return;
+    await setActivityPaused(activityId, false);
+    try {
+      const backgroundEnabled = await startGps();
+      updateTrackingState({ status: 'recording', backgroundEnabled });
+    } catch (e) {
+      await setActivityPaused(activityId, true).catch(() => undefined);
+      throw e;
+    }
+  });
+}
+
+/** Stops GPS and finishes the recording. */
+export function stopRecording(): Promise<void> {
+  return runTransition('stopping', async () => {
+    const { status, activityId } = getTrackingState();
+    if (status === 'idle' || !activityId) return;
+    await stopGps();
+    await finishActivity(activityId);
+    resetTrackingState();
+  });
 }
 
 /**
- * Reattaches to a background task that survived an app restart and resumes the foreground watcher.
- * Call once when the tracking screen mounts.
+ * Deletes a recording with all its points. If it is the active recording, GPS is stopped first.
  */
-export async function restoreTracking(): Promise<void> {
-  if (getTrackingState().status !== 'idle') return;
-  updateTrackingState({ status: 'starting' });
-  try {
-    if (!(await backgroundTaskRunning())) {
-      updateTrackingState({ status: 'idle' });
+export async function deleteRecording(id: string): Promise<void> {
+  if (getTrackingState().activityId !== id) {
+    await deleteActivity(id);
+    return;
+  }
+  if (getTrackingState().transition) throw new Error('The recording is changing state. Try again.');
+  await runTransition('stopping', async () => {
+    await stopGps();
+    await deleteActivity(id);
+    resetTrackingState();
+  });
+}
+
+/**
+ * Reconnects the screen to a recording that outlived the JS runtime. Call once on app start.
+ *
+ * - Recording with the background task still running: reattach and resume the foreground watcher.
+ * - Recording without a running background task (the app was closed while recording in the
+ *   foreground only, or it crashed): the recording has a gap, so it is marked as paused and the
+ *   person decides whether to resume.
+ * - Paused: show it as paused.
+ * - No active recording: stop a background task that was left running.
+ */
+export function restoreRecording(): Promise<void> {
+  return runTransition('restoring', async () => {
+    if (getTrackingState().status !== 'idle') return;
+    const activity = await getActiveActivity();
+    const backgroundRunning = await backgroundTaskRunning();
+    if (!activity) {
+      if (backgroundRunning) await stopGps();
       return;
     }
-    await startForegroundWatch().catch((e) => console.warn('Foreground location watch failed:', e));
-    updateTrackingState({ status: 'tracking', backgroundEnabled: true });
-  } catch (e) {
-    updateTrackingState({ status: 'idle' });
-    throw e;
-  }
+
+    const newest = await getNewestPoint(activity.id);
+    updateTrackingState({
+      activityId: activity.id,
+      startedAt: activity.started_at,
+      lastSeq: activity.last_seq,
+      position: newest && {
+        recordedAt: newest.recorded_at,
+        lat: newest.lat,
+        lon: newest.lon,
+        accuracyM: newest.accuracy_m,
+      },
+    });
+
+    if (activity.status === 'recording' && backgroundRunning) {
+      await startForegroundWatch().catch((e: unknown) => console.warn('Foreground location watch failed:', e));
+      updateTrackingState({ status: 'recording', backgroundEnabled: true });
+      return;
+    }
+    if (backgroundRunning) await stopGps();
+    if (activity.status === 'recording') await setActivityPaused(activity.id, true);
+    updateTrackingState({ status: 'paused', backgroundEnabled: false });
+  });
 }
