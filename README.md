@@ -2,6 +2,10 @@
 
 _A social ski tracker_
 
+[Project Proposal](docs/project-proposal/PROPOSAL.md)
+
+[Project Pitch](https://markusharnusek.github.io/PWDR-Track-Hosting/)
+
 ## Table of Contents
 
 > [!IMPORTANT]  
