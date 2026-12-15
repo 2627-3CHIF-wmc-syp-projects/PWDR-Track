@@ -1,6 +1,7 @@
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, FlatList, RefreshControl, ScrollView, View } from 'react-native';
+import { AltitudeChart } from '../../components/AltitudeChart';
 import { Button } from '../../components/Button';
 import { IconButton } from '../../components/IconButton';
 import { ActivityMap } from '../../components/map/ActivityMap';
@@ -170,6 +171,7 @@ export default function RecordingScreen() {
         style={{ height: MAP_HEIGHT }}
       />
       <View style={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 16, gap: 16 }}>
+        <AltitudeChart points={points} />
         <Summary activity={activity} pointCount={points.length} />
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <Button

@@ -24,6 +24,9 @@ const MAP_SHARE = 0.45;
 /** The panel below the map overlaps it by this much, with rounded corners. */
 const PANEL_OVERLAP = 24;
 
+/** The widest "Last fix" value, so the time keeps one font size whatever its digits. */
+const LAST_FIX_TEMPLATE = '00:00:00';
+
 /** Fixes less accurate than this are reported as weak GPS. */
 const WEAK_ACCURACY_M = 20;
 
@@ -162,21 +165,34 @@ export default function RecordScreen() {
             </ThemedText>
           </View>
 
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            <StatTile accent label="Points" icon="points" value={formatCount(lastSeq)} style={{ flex: 1 }} />
-            <StatTile
-              label="Accuracy"
-              icon="locate"
-              value={position?.accuracyM != null ? `±${Math.round(position.accuracyM)}` : '–'}
-              unit={position?.accuracyM != null ? 'm' : undefined}
-              style={{ flex: 1 }}
-            />
-            <StatTile
-              label="Last fix"
-              icon="time"
-              value={position ? formatTime(position.recordedAt) : '–'}
-              style={{ flex: 1 }}
-            />
+          <View style={{ gap: 8 }}>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <StatTile accent label="Points" icon="points" value={formatCount(lastSeq)} style={{ flex: 1 }} />
+              <StatTile
+                label="Accuracy"
+                icon="locate"
+                value={position?.accuracyM != null ? `±${Math.round(position.accuracyM)}` : '–'}
+                unit={position?.accuracyM != null ? 'm' : undefined}
+                style={{ flex: 1 }}
+              />
+            </View>
+            {/* The last fix: its time and its altitude. */}
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <StatTile
+                label="Last fix"
+                icon="time"
+                value={position ? formatTime(position.recordedAt) : '–'}
+                sizeTemplate={LAST_FIX_TEMPLATE}
+                style={{ flex: 1 }}
+              />
+              <StatTile
+                label="Altitude"
+                icon="altitude"
+                value={position?.altM != null ? formatCount(Math.round(position.altM)) : '–'}
+                unit={position?.altM != null ? 'm' : undefined}
+                style={{ flex: 1 }}
+              />
+            </View>
           </View>
 
           <View style={{ gap: 8 }}>

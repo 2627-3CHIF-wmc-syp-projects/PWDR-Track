@@ -26,7 +26,13 @@ export async function ingestLocations(locations: readonly LocationObject[]): Pro
   if (!locations.length) return;
   const points = locations.map(toPoint);
   const newest = points.reduce((a, b) => (b.recorded_at > a.recorded_at ? b : a));
-  showPosition({ recordedAt: newest.recorded_at, lat: newest.lat, lon: newest.lon, accuracyM: newest.accuracy_m });
+  showPosition({
+    recordedAt: newest.recorded_at,
+    lat: newest.lat,
+    lon: newest.lon,
+    altM: newest.alt_m,
+    accuracyM: newest.accuracy_m,
+  });
 
   const activityId = getTrackingState().activityId ?? (await getActiveActivity())?.id;
   if (!activityId) return;

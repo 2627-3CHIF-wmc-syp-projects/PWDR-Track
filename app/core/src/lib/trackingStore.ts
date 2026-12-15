@@ -12,6 +12,8 @@ export type LivePosition = {
   recordedAt: number;
   lat: number;
   lon: number;
+  /** Altitude in metres as reported by the GPS, or null if the fix has none. */
+  altM: number | null;
   accuracyM: number | null;
 };
 

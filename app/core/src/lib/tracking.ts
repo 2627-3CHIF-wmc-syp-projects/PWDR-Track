@@ -10,15 +10,13 @@ import {
 } from '../db/activities';
 import { LOCATION_TASK } from '../tasks/locationTask';
 import { ingestLocations } from './ingest';
+import { getRecordIntervalMs, saveRecordIntervalMs } from './recordingSettings';
 import {
   getTrackingState,
   resetTrackingState,
   updateTrackingState,
   type Transition,
 } from './trackingStore';
-
-const FOREGROUND_FIX_INTERVAL_MS = 1000;
-const BACKGROUND_FIX_INTERVAL_MS = 500;
 
 // ---------------------------------------------------------------------------------------------
 // GPS sources
@@ -29,7 +27,7 @@ let foregroundWatch: Location.LocationSubscription | null = null;
 async function startForegroundWatch(): Promise<void> {
   if (foregroundWatch) return;
   foregroundWatch = await Location.watchPositionAsync(
-    { accuracy: Location.Accuracy.High, timeInterval: FOREGROUND_FIX_INTERVAL_MS, distanceInterval: 0 },
+    { accuracy: Location.Accuracy.High, timeInterval: getRecordIntervalMs(), distanceInterval: 0 },
     (location) => {
       ingestLocations([location]).catch((e: unknown) => console.error('Storing foreground fix failed:', e));
     },
@@ -61,7 +59,7 @@ async function startBackgroundTask(): Promise<boolean> {
   try {
     await Location.startLocationUpdatesAsync(LOCATION_TASK, {
       accuracy: Location.Accuracy.High,
-      timeInterval: BACKGROUND_FIX_INTERVAL_MS,
+      timeInterval: getRecordIntervalMs(),
       distanceInterval: 0.5,
       foregroundService: {
         notificationTitle: 'Recording your route',
@@ -99,6 +97,31 @@ async function startGps(): Promise<boolean> {
 async function stopGps(): Promise<void> {
   stopForegroundWatch();
   if (await backgroundTaskRunning()) await Location.stopLocationUpdatesAsync(LOCATION_TASK);
+}
+
+/**
+ * Saves the time between recorded points. During a recording, both GPS sources restart with the
+ * new interval. Returns the stored value after clamping.
+ *
+ * Restarting the background task stops and starts its foreground service. Android allows that
+ * only while the app is in the foreground, which holds because the change comes from Settings.
+ */
+export async function setRecordInterval(ms: number): Promise<number> {
+  const previous = getRecordIntervalMs();
+  const value = saveRecordIntervalMs(ms);
+  const { status, transition, backgroundEnabled } = getTrackingState();
+  // Paused or idle: GPS reads the new value on the next start or resume. During a transition,
+  // the transition itself starts or stops GPS.
+  if (value === previous || status !== 'recording' || transition) return value;
+
+  stopForegroundWatch();
+  await startForegroundWatch();
+  if (backgroundEnabled && (await backgroundTaskRunning())) {
+    await Location.stopLocationUpdatesAsync(LOCATION_TASK);
+    const restarted = await startBackgroundTask();
+    if (!restarted) updateTrackingState({ backgroundEnabled: false });
+  }
+  return value;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -223,6 +246,7 @@ export function restoreRecording(): Promise<void> {
         recordedAt: newest.recorded_at,
         lat: newest.lat,
         lon: newest.lon,
+        altM: newest.alt_m,
         accuracyM: newest.accuracy_m,
       },
     });

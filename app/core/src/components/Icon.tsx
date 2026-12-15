@@ -20,6 +20,7 @@ const ICONS = {
   locate: { ios: 'location', android: 'my_location', web: 'my_location' },
   points: { ios: 'mappin.and.ellipse', android: 'location_on', web: 'location_on' },
   time: { ios: 'clock', android: 'schedule', web: 'schedule' },
+  altitude: { ios: 'mountain.2', android: 'landscape', web: 'landscape' },
   download: { ios: 'square.and.arrow.down', android: 'download', web: 'download' },
   expand: { ios: 'arrow.up.left.and.arrow.down.right', android: 'open_in_full', web: 'open_in_full' },
   collapse: { ios: 'arrow.down.right.and.arrow.up.left', android: 'close_fullscreen', web: 'close_fullscreen' },
