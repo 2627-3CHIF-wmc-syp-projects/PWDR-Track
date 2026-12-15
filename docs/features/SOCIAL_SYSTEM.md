@@ -14,3 +14,12 @@ Idea: teacher role accounts visible over the clan tab for other clan members
 3. NOT !!!!! NO TEACHERS !!!! they have to organize that themselves !!! 
 
 4. clans and skikurs completely separate and everyone can join one each
+
+## Decision 
+
+supervisor instead of teacher 
+
+Mix of 2. and 4.: clans and ski course exist seperately from each other
+- supervisors are a role for ski courses (50-100) only. First participant is the admin and is allowed to change information about the course. He can also assign other users the supervisor role, who can then create and manage the groups within the course.
+- smaller groups possible in ski courses: function similarly to the independent clans, competition only between groups of the same ski course, groups have at least 1 supervisor assigned, possible to have multiple supervisors 
+- view of map for ski course tracking is color coded in their groups with a special highlight on the assigned supervisor 
